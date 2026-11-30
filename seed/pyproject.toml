@@ -1,0 +1,28 @@
+[project]
+name = "synthgen"
+version = "0.1.0"
+description = "Gerador de dados hospitalares sintéticos pt-BR (schema ERP legado) para o fhir-bridge-br"
+requires-python = ">=3.12"
+dependencies = [
+    "faker==40.63.0",
+    "psycopg[binary]==3.3.9",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["synthgen*"]
+
+[tool.setuptools.package-data]
+synthgen = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

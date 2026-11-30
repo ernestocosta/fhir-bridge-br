@@ -1,0 +1,37 @@
+name: fhir-bridge-br
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fhirbridge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fhirbridge}
+      POSTGRES_DB: ${POSTGRES_DB:-fhirbridge}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Uso: docker compose run --rm seed
+  seed:
+    build:
+      context: .
+      dockerfile: seed/Dockerfile
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fhirbridge}:${POSTGRES_PASSWORD:-fhirbridge}@db:5432/${POSTGRES_DB:-fhirbridge}
+      SEED: ${SEED:-20261130}
+      SEED_PACIENTES: ${SEED_PACIENTES:-500}
+      SEED_ATENDIMENTOS: ${SEED_ATENDIMENTOS:-2000}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

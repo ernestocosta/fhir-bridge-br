@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Node
+node_modules/
+web/dist/
+
+# Validador FHIR (baixado em tempo de execução)
+validator/cache/
+validator/reports/
+
+# Ambiente
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/

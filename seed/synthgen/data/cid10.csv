@@ -1,0 +1,45 @@
+cd_cid,ds_cid,peso,perfil
+A09,Diarreia e gastroenterite de origem infecciosa presumível,6,AU
+A90,Dengue [dengue clássico],5,AU
+B34.9,Infecção viral não especificada,5,AU
+E03.9,Hipotireoidismo não especificado,3,A
+E11.9,Diabetes mellitus não-insulino-dependente - sem complicações,8,AI
+E66.9,Obesidade não especificada,3,A
+E78.0,Hipercolesterolemia pura,4,A
+F32.9,Episódio depressivo não especificado,3,A
+F41.1,Ansiedade generalizada,3,A
+G43.9,Enxaqueca sem especificação,4,AU
+I10,Hipertensão essencial (primária),10,AUI
+I20.0,Angina instável,2,UI
+I21.9,Infarto agudo do miocárdio não especificado,2,UI
+I48,Flutter e fibrilação atrial,2,UI
+I50.9,Insuficiência cardíaca não especificada,3,UI
+I63.9,Infarto cerebral não especificado,2,UI
+J00,Nasofaringite aguda [resfriado comum],6,AU
+J03.9,Amigdalite aguda não especificada,4,AU
+J11.1,Influenza [gripe] com outras manifestações respiratórias - vírus não identificado,4,AU
+J18.9,Pneumonia não especificada,5,UI
+J44.1,Doença pulmonar obstrutiva crônica com exacerbação aguda não especificada,2,UI
+J45.9,Asma não especificada,4,AU
+K29.7,Gastrite não especificada,4,AU
+K35.8,Apendicite aguda - outras e as não especificadas,2,UI
+K80.2,Calculose da vesícula biliar sem colecistite,2,AI
+K92.2,Hemorragia gastrointestinal sem outra especificação,1,UI
+L03.9,Celulite não especificada,2,UI
+M54.5,Dor lombar baixa,6,AU
+M79.1,Mialgia,3,AU
+N18.9,Doença renal crônica não especificada,2,AI
+N20.0,Calculose do rim,3,UI
+N39.0,Infecção do trato urinário de localização não especificada,6,AUI
+O80,Parto único espontâneo,2,I
+R05,Tosse,4,AU
+R10.4,Outras dores abdominais e as não especificadas,5,AU
+R50.9,Febre não especificada,4,AU
+R51,Cefaleia,5,AU
+S06.0,Concussão cerebral,1,UI
+S52.5,Fratura da extremidade distal do rádio,2,UI
+S82.6,Fratura do maléolo lateral,1,UI
+T78.4,Alergia não especificada,2,AU
+U07.1,COVID-19 - vírus identificado,3,UI
+Z00.0,Exame médico geral,5,A
+Z34.9,Supervisão de gravidez normal não especificada,3,A
