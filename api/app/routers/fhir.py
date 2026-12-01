@@ -31,7 +31,8 @@ from app.mappers import (
     map_patient,
     map_practitioner,
 )
-from app.mappers.patient import SYSTEM_CNS, SYSTEM_CPF, SYSTEM_PRONTUARIO
+from app.mappers.common import LEGACY_SYSTEM_CNS, LEGACY_SYSTEM_CPF, SYSTEM_CNS, SYSTEM_CPF
+from app.mappers.patient import SYSTEM_PRONTUARIO
 from app.mappers.terminology import (
     BR_CID10,
     ENCOUNTER_CLASS,
@@ -59,7 +60,14 @@ STATUS_ENCOUNTER = {
     "planned", "arrived", "triaged", "in-progress", "onleave", "finished", "cancelled", "entered-in-error", "unknown",
 }  # fmt: skip
 STATUS_MEDICATION = {"active", "on-hold", "cancelled", "completed", "entered-in-error", "stopped", "draft", "unknown"}
-IDENTIFIER_SYSTEMS = {SYSTEM_CPF: "cpf", SYSTEM_CNS: "cns", SYSTEM_PRONTUARIO: "mrn"}
+IDENTIFIER_SYSTEMS = {
+    SYSTEM_CPF: "cpf",
+    SYSTEM_CNS: "cns",
+    SYSTEM_PRONTUARIO: "mrn",
+    # systems antigos da RNDS continuam aceitos na busca (ADR 0007)
+    LEGACY_SYSTEM_CPF: "cpf",
+    LEGACY_SYSTEM_CNS: "cns",
+}
 
 Selectors = list[tuple[str, tuple[str, ...] | None]]
 
@@ -322,6 +330,25 @@ async def search_medication_request(
     tz = settings.fhir_tz_offset
     recursos = [map_medication_request(m, tz=tz).resource for m in pagina.items]
     return _bundle(request, settings, recursos, pagina.total, paging)
+
+
+# ---------------------------------------------------------------------------
+# Practitioner e Organization (cadastros pequenos: só paginação)
+# ---------------------------------------------------------------------------
+@router.get("/Practitioner", summary="Lista de profissionais")
+async def search_practitioner(request: Request, source: SourceDep, settings: SettingsDep) -> FhirJSONResponse:
+    q = request.query_params
+    paging = parse_paging(q.get("_count"), q.get("_offset"))
+    pagina = await source.search_practitioners(paging)
+    return _bundle(request, settings, [map_practitioner(p).resource for p in pagina.items], pagina.total, paging)
+
+
+@router.get("/Organization", summary="Lista de unidades e setores")
+async def search_organization(request: Request, source: SourceDep, settings: SettingsDep) -> FhirJSONResponse:
+    q = request.query_params
+    paging = parse_paging(q.get("_count"), q.get("_offset"))
+    pagina = await source.search_organizations(paging)
+    return _bundle(request, settings, [map_organization(o).resource for o in pagina.items], pagina.total, paging)
 
 
 # ---------------------------------------------------------------------------

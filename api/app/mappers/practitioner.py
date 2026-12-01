@@ -5,10 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from app.domain import Practitioner
-from app.mappers.common import LOCAL_NS, compact, human_name, telefone
+from app.mappers.common import LOCAL_NS, SYSTEM_CPF, compact, human_name, telefone
 from app.mappers.documentos import motivo_cpf_invalido
 from app.mappers.notes import MappingResult, Notes
-from app.mappers.patient import SYSTEM_CPF
 from app.mappers.terminology import GENDER, V2_0203
 
 SYSTEM_CBO = f"{LOCAL_NS}/CodeSystem/cbo"
@@ -16,7 +15,7 @@ SRC = "PRESTADOR"
 
 
 def conselho_system(conselho: str, uf: str) -> str:
-    """Ex.: CRM do PA -> https://fhir-bridge-br.example.org/sid/conselho/crm/pa"""
+    """Ex.: CRM do PA -> https://ernestocosta.com/fhir-bridge-br/sid/conselho/crm/pa"""
     return f"{LOCAL_NS}/sid/conselho/{conselho.strip().lower()}/{uf.strip().lower()}"
 
 

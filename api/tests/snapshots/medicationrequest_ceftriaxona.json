@@ -46,7 +46,7 @@
             },
             {
               "code": "EV",
-              "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-via-administracao"
+              "system": "https://ernestocosta.com/fhir-bridge-br/CodeSystem/erp-via-administracao"
             }
           ],
           "text": "EV"
@@ -66,7 +66,7 @@
       "reference": "Encounter/4001929"
     },
     "groupIdentifier": {
-      "system": "https://fhir-bridge-br.example.org/sid/prescricao",
+      "system": "https://ernestocosta.com/fhir-bridge-br/sid/prescricao",
       "value": "6000001"
     },
     "id": "6500001",
@@ -76,7 +76,7 @@
         {
           "code": "5004",
           "display": "CEFTRIAXONA 1G FA",
-          "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-produto"
+          "system": "https://ernestocosta.com/fhir-bridge-br/CodeSystem/erp-produto"
         }
       ],
       "text": "CEFTRIAXONA 1 G"

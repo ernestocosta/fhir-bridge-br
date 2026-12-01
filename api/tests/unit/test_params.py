@@ -70,4 +70,7 @@ def test_capability_statement() -> None:
     assert {p["name"] for p in patient["searchParam"]} >= {"identifier", "name", "birthdate", "gender"}
     assert patient["operation"][0]["name"] == "everything"
     pratico = next(r for r in cap["rest"][0]["resource"] if r["type"] == "Practitioner")
-    assert pratico["interaction"] == [{"code": "read"}] and "searchParam" not in pratico
+    # Practitioner e Organization: listagem paginada, sem parâmetros de filtro
+    assert pratico["interaction"] == [{"code": "read"}, {"code": "search-type"}]
+    assert {p["name"] for p in pratico["searchParam"]} == {"_count", "_offset"}
+    assert patient["supportedProfile"] == ["https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-patient"]

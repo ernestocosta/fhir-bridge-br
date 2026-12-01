@@ -7,7 +7,7 @@ from sqlalchemy import event
 
 pytestmark = pytest.mark.integration
 
-CPF = "https://saude.gov.br/sid/cpf"
+CPF = "https://saude.gov.br/fhir/sid/cpf"
 
 
 def _recursos(bundle: dict[str, Any]) -> list[dict[str, Any]]:

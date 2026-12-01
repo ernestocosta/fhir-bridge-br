@@ -7,5 +7,5 @@
 **/*.egg-info
 **/node_modules
 web/dist
-validator/cache
-validator/reports
+validator/.cache
+

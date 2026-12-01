@@ -166,6 +166,12 @@ CONDITION_VERIFICATION = ConceptMap(
 )
 
 
+# Códigos da CID-10 brasileira (DATASUS) que a ICD-10 da OMS (edição 2019, a do servidor de
+# terminologia) não tem mais: a OMS trocou A90/A91 por A97.x. Mapear para A97.x exigiria
+# informação clínica que o ERP não grava (sinais de alarme), então esses saem só em BRCID10.
+CID10_SO_BRASIL = frozenset({"A90", "A91"})
+
+
 def cid_com_ponto(codigo: str) -> str:
     """'J189' -> 'J18.9'; 'I10' continua 'I10'."""
     limpo = codigo.replace(".", "").strip().upper()

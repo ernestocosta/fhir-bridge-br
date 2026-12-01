@@ -46,6 +46,20 @@ def map_encounter(e: Encounter, *, tz: str = DEFAULT_TZ) -> MappingResult:
             f"{SRC}.DT_ATENDIMENTO",
         )
     fim = fhir_datetime(e.end_date, e.end_time, tz)
+    if (
+        inicio is not None
+        and fim is not None
+        and e.start_date == e.end_date
+        and (e.start_time is None) != (e.end_time is None)
+    ):
+        # data sem hora x data com hora no mesmo dia não são comparáveis (per-1 fica indeterminado):
+        # os dois lados ficam com precisão de dia
+        inicio = fim = e.start_date.isoformat()
+        notes.info(
+            "Encounter.period",
+            "início e alta no mesmo dia com só uma das horas preenchida: período com precisão de dia",
+            f"{SRC}.HR_ATENDIMENTO",
+        )
     if status_code == "finished" and fim is None:
         notes.warning("Encounter.period.end", "atendimento finalizado sem data de alta na origem", f"{SRC}.DT_ALTA")
 

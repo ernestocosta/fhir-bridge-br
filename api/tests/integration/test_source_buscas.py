@@ -27,10 +27,10 @@ pytestmark = pytest.mark.integration
 Sql = Callable[..., list[tuple[Any, ...]]]
 
 LOINC = "http://loinc.org"
-CPF = "https://saude.gov.br/sid/cpf"
-CNS = "https://saude.gov.br/sid/cns"
-PRONTUARIO = "https://fhir-bridge-br.example.org/sid/prontuario"
-LOCAL_EXAME = "https://fhir-bridge-br.example.org/CodeSystem/erp-exame"
+CPF = "https://saude.gov.br/fhir/sid/cpf"
+CNS = "https://saude.gov.br/fhir/sid/cns"
+PRONTUARIO = "https://ernestocosta.com/fhir-bridge-br/sid/prontuario"
+LOCAL_EXAME = "https://ernestocosta.com/fhir-bridge-br/CodeSystem/erp-exame"
 
 # Data de corte no meio do período do seed (2023-12-01 a 2026-11-30)
 CORTE = "2026-06-15"

@@ -84,7 +84,7 @@ def test_via_e_unidade_desconhecidas_e_duracao() -> None:
     r = map_medication_request(com(ITEM, route_code="XX", dose_unit="CX", duration_days=7, dose=Decimal("2.5")))
     dose = r.resource["dosageInstruction"][0]
     assert dose["route"]["coding"] == [
-        {"system": "https://fhir-bridge-br.example.org/CodeSystem/erp-via-administracao", "code": "XX"}
+        {"system": "https://ernestocosta.com/fhir-bridge-br/CodeSystem/erp-via-administracao", "code": "XX"}
     ]
     assert dose["doseAndRate"][0]["doseQuantity"] == {"value": 2.5, "unit": "CX"}
     assert dose["timing"]["repeat"]["boundsDuration"]["value"] == 7

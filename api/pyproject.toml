@@ -1,6 +1,6 @@
 [project]
 name = "fhir-bridge-api"
-version = "0.3.0"
+version = "0.4.0"
 description = "API HL7 FHIR R4 (somente leitura) sobre o schema ERP sintético do fhir-bridge-br"
 requires-python = ">=3.12"
 dependencies = [

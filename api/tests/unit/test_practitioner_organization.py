@@ -9,7 +9,7 @@ def test_practitioner(snapshot) -> None:
     p = r.resource
     assert p["identifier"][0]["system"].endswith("/sid/conselho/crm/pa")
     assert p["identifier"][0]["value"] == "12345"
-    assert p["identifier"][1] == {"system": "https://saude.gov.br/sid/cpf", "value": "52998224725"}
+    assert p["identifier"][1] == {"system": "https://saude.gov.br/fhir/sid/cpf", "value": "52998224725"}
     assert p["gender"] == "male"
     assert p["name"][0]["text"] == "Joao Pedro dos Santos"
     assert p["qualification"][0]["code"]["coding"][0]["code"] == "225125"

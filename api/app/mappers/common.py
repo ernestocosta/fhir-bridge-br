@@ -12,8 +12,19 @@ from app.mappers.notes import Notes
 # Belém não tem horário de verão: UTC-03:00 fixo.
 DEFAULT_TZ = "-03:00"
 
-# Namespace para identificadores e códigos locais (não oficiais) do projeto
-LOCAL_NS = "https://fhir-bridge-br.example.org"
+# Namespace para identificadores e códigos locais (não oficiais) do projeto. Não pode ser
+# example.org/.com: o validador oficial recusa URLs de exemplo fora de exemplos (ADR 0008).
+LOCAL_NS = "https://ernestocosta.com/fhir-bridge-br"
+
+# Identificadores nacionais com os systems fixados pelo BR Core
+# (br.gov.saude.br-core.fhir, canonical https://br-core.saude.gov.br/fhir; ADR 0007)
+SYSTEM_CPF = "https://saude.gov.br/fhir/sid/cpf"
+SYSTEM_CNS = "https://saude.gov.br/fhir/sid/cns"
+SYSTEM_CNES = "https://saude.gov.br/fhir/sid/cnes"
+SYSTEM_CNPJ = "https://saude.gov.br/fhir/sid/cnpj"
+# Systems antigos dos NamingSystems da RNDS (sem /fhir/): aceitos só na busca
+LEGACY_SYSTEM_CPF = "https://saude.gov.br/sid/cpf"
+LEGACY_SYSTEM_CNS = "https://saude.gov.br/sid/cns"
 
 _PARTICULAS = {"da", "das", "de", "do", "dos", "e"}
 

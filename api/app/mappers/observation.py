@@ -113,6 +113,11 @@ def map_observation(o: Observation, *, tz: str = DEFAULT_TZ) -> MappingResult:
         "issued": fhir_instant(o.issued, tz),
         "performer": [reference("Practitioner", o.performer_id)],
     }
+    if o.performer_id is None:
+        coluna = "CD_PRESTADOR" if vital else "CD_PRESTADOR_LIB"
+        notes.info(
+            "Observation.performer", "sem profissional na origem: performer omitido (ADR 0012)", f"{src}.{coluna}"
+        )
     if mapa and categoria == "vital-signs":
         recurso["meta"] = {"profile": [VITAL_SIGNS_PROFILE]}
     if o.effective_time is None:

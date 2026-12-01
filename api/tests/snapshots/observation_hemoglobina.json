@@ -22,7 +22,7 @@
         {
           "code": "1001",
           "display": "HEMOGLOBINA",
-          "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-exame"
+          "system": "https://ernestocosta.com/fhir-bridge-br/CodeSystem/erp-exame"
         }
       ],
       "text": "Hemoglobin [Mass/volume] in Blood"

@@ -5,12 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 from app.domain import Organization
-from app.mappers.common import LOCAL_NS, cep, compact, nome_proprio, telefone
+from app.mappers.common import SYSTEM_CNES, SYSTEM_CNPJ, cep, compact, nome_proprio, telefone
 from app.mappers.notes import MappingResult, Notes
 from app.mappers.terminology import DEPARTMENT_TYPE, ORG_TYPE
-
-SYSTEM_CNES = "https://saude.gov.br/sid/cnes"
-SYSTEM_CNPJ = f"{LOCAL_NS}/sid/cnpj"
 
 
 def map_organization(org: Organization) -> MappingResult:

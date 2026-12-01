@@ -60,7 +60,7 @@
     "id": "100002",
     "identifier": [
       {
-        "system": "https://fhir-bridge-br.example.org/sid/prontuario",
+        "system": "https://ernestocosta.com/fhir-bridge-br/sid/prontuario",
         "type": {
           "coding": [
             {
@@ -74,12 +74,30 @@
         "value": "100002"
       },
       {
-        "system": "https://saude.gov.br/sid/cpf",
+        "system": "https://saude.gov.br/fhir/sid/cpf",
+        "type": {
+          "coding": [
+            {
+              "code": "TAX",
+              "display": "Tax ID number",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+            }
+          ]
+        },
         "use": "official",
         "value": "52998224725"
       },
       {
-        "system": "https://saude.gov.br/sid/cns",
+        "system": "https://saude.gov.br/fhir/sid/cns",
+        "type": {
+          "coding": [
+            {
+              "code": "HC",
+              "display": "Health Card Number",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+            }
+          ]
+        },
         "use": "official",
         "value": "127398590140003"
       }
@@ -95,7 +113,7 @@
     },
     "meta": {
       "profile": [
-        "https://hl7.org.br/fhir/core/StructureDefinition/br-core-patient"
+        "https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-patient"
       ]
     },
     "name": [
