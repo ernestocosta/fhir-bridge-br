@@ -35,8 +35,12 @@ bash scripts/smoke.sh
 Testes (unitários + integração com Postgres real):
 
 ```bash
-docker compose run --rm api-tests
+docker compose run --rm --build api-tests
 ```
+
+O `--build` garante que a imagem de testes reflita o código atual. Não rode
+`docker compose exec api pytest`: a imagem `runtime` da API não tem as
+dependências de desenvolvimento (pytest, httpx, mypy) instaladas.
 
 ## Documentos
 
