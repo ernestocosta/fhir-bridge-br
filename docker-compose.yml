@@ -33,5 +33,20 @@ services:
       db:
         condition: service_healthy
 
+  # Interface web para navegar no banco (só para desenvolvimento)
+  # Uso: docker compose up -d adminer  ->  http://localhost:8081
+  adminer:
+    image: adminer:5
+    profiles: ["tools"]
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DESIGN: pepa-linha-dark
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8081}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
