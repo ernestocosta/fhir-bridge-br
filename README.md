@@ -1,5 +1,7 @@
 # fhir-bridge-br
 
+[![CI](https://github.com/ernestocosta/fhir-bridge-br/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ernestocosta/fhir-bridge-br/actions/workflows/ci.yml)
+
 > Gateway que lê um banco relacional no estilo de ERP hospitalar brasileiro e
 > o expõe como API HL7 FHIR R4 (4.0.1), com o perfil BR Core (`br.gov.saude.br-core.fhir`)
 > onde a origem permite.
@@ -13,7 +15,7 @@
 - [x] Fase 1: schema de origem (`db/`) e gerador de dados sintéticos (`seed/`)
 - [x] Fase 2: camada de mapeamento FHIR (`api/app/mappers`)
 - [x] Fase 3: API FHIR somente leitura (`api/`)
-- [ ] Fase 4: validação oficial e CI
+- [x] Fase 4: validação oficial e CI
 - [ ] Fase 5: explorador web
 - [ ] Fase 6: documentação e entrega
 
@@ -61,6 +63,20 @@ houver qualquer issue de severidade `error`.
 Precisa de Java 17+ (usamos 21), `python3` e `curl`. Variáveis úteis:
 `SAMPLE_SIZE`, `BASE_URL`, `FHIR_TX` (`n/a` desliga o servidor de
 terminologia). Resultado atual: [validator/REPORT.md](validator/REPORT.md).
+
+## Integração contínua
+
+`.github/workflows/ci.yml` roda em todo push e pull request:
+
+1. `ruff check` e `ruff format --check`
+2. `mypy --strict` em `api/app/mappers`
+3. `docker compose up -d db api` e seed
+4. `api-tests` com cobertura mínima de 80% em `app/mappers`
+5. `scripts/smoke.sh`
+6. `validator/run.sh` (falha com qualquer issue `error` do validador)
+
+`report.json`, `REPORT.md` e `coverage.xml` ficam como artefatos da execução,
+e o `REPORT.md` também aparece no resumo do job.
 
 ## Documentos
 
