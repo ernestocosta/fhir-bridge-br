@@ -121,7 +121,7 @@ def test_codigo_e_unidade_desconhecidos() -> None:
     o = r.resource
     assert o["code"]["coding"] == [
         {
-            "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-exame",
+            "system": "https://ernestocosta.com/fhir-bridge-br/CodeSystem/erp-exame",
             "code": "9999",
             "display": "EXAME NOVO",
         }

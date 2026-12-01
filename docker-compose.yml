@@ -8,8 +8,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-fhirbridge}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fhirbridge}
       POSTGRES_DB: ${POSTGRES_DB:-fhirbridge}
+    # Só na interface local: o banco não fica exposto na rede do host
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -55,7 +56,8 @@ services:
         condition: service_healthy
 
   # Testes (unitários + integração) num banco descartável <POSTGRES_DB>_test
-  # Uso: docker compose run --rm api-tests
+  # Uso: docker compose run --rm --build api-tests
+  # (não use "docker compose exec api pytest": a imagem runtime não tem as dependências de dev)
   api-tests:
     build:
       context: .

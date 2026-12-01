@@ -19,7 +19,7 @@
     "id": "3001",
     "identifier": [
       {
-        "system": "https://fhir-bridge-br.example.org/sid/conselho/crm/pa",
+        "system": "https://ernestocosta.com/fhir-bridge-br/sid/conselho/crm/pa",
         "type": {
           "coding": [
             {
@@ -32,7 +32,7 @@
         "value": "12345"
       },
       {
-        "system": "https://saude.gov.br/sid/cpf",
+        "system": "https://saude.gov.br/fhir/sid/cpf",
         "value": "52998224725"
       }
     ],
@@ -55,14 +55,14 @@
             {
               "code": "225125",
               "display": "CLINICA MEDICA",
-              "system": "https://fhir-bridge-br.example.org/CodeSystem/cbo"
+              "system": "https://ernestocosta.com/fhir-bridge-br/CodeSystem/cbo"
             }
           ],
           "text": "CRM-PA CLINICA MEDICA"
         },
         "identifier": [
           {
-            "system": "https://fhir-bridge-br.example.org/sid/conselho/crm/pa",
+            "system": "https://ernestocosta.com/fhir-bridge-br/sid/conselho/crm/pa",
             "value": "12345"
           }
         ]

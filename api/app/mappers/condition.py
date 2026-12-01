@@ -9,6 +9,7 @@ from app.mappers.common import compact, fhir_date, reference
 from app.mappers.notes import MappingResult, Notes
 from app.mappers.terminology import (
     BR_CID10,
+    CID10_SO_BRASIL,
     COND_CATEGORY,
     CONDITION_VERIFICATION,
     ICD10,
@@ -31,6 +32,19 @@ def map_condition(c: Condition) -> MappingResult:
             "Condition.code", f"CID-10 {bruto!r} reformatado para {com_ponto!r} no sistema ICD-10", f"{SRC}.CD_CID"
         )
 
+    codings: list[dict[str, Any]] = [
+        # display da OMS é em inglês; a descrição em português do ERP vai no BRCID10 e em text
+        {"system": ICD10, "code": com_ponto},
+        {"system": BR_CID10, "code": sem_ponto, "display": descricao},
+    ]
+    if sem_ponto in CID10_SO_BRASIL:
+        codings = codings[1:]
+        notes.warning(
+            "Condition.code",
+            f"CID-10 {com_ponto} só existe na edição brasileira (OMS 2019 usa A97.x): emitido só em BRCID10",
+            f"{SRC}.CD_CID",
+        )
+
     recurso: dict[str, Any] = {
         "resourceType": "Condition",
         "id": c.id,
@@ -38,10 +52,7 @@ def map_condition(c: Condition) -> MappingResult:
             {"coding": [{"system": COND_CATEGORY, "code": "encounter-diagnosis", "display": "Encounter Diagnosis"}]}
         ],
         "code": {
-            "coding": [
-                {"system": ICD10, "code": com_ponto, "display": descricao},
-                {"system": BR_CID10, "code": sem_ponto, "display": descricao},
-            ],
+            "coding": codings,
             "text": descricao,
         },
         "subject": reference("Patient", c.patient_id),

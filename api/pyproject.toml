@@ -1,6 +1,6 @@
 [project]
 name = "fhir-bridge-api"
-version = "0.3.0"
+version = "0.4.0"
 description = "API HL7 FHIR R4 (somente leitura) sobre o schema ERP sintético do fhir-bridge-br"
 requires-python = ">=3.12"
 dependencies = [
@@ -40,6 +40,9 @@ markers = ["integration: precisa de Postgres real (TEST_DATABASE_URL)"]
 [tool.coverage.run]
 branch = true
 source = ["app"]
+# SQLAlchemy async executa o driver dentro de greenlets: sem isto o coverage
+# perde as linhas que rodam depois de cada await na fonte de dados.
+concurrency = ["thread", "greenlet"]
 
 [tool.coverage.report]
 show_missing = true

@@ -33,11 +33,11 @@
     "id": "un-1",
     "identifier": [
       {
-        "system": "https://saude.gov.br/sid/cnes",
+        "system": "https://saude.gov.br/fhir/sid/cnes",
         "value": "9123456"
       },
       {
-        "system": "https://fhir-bridge-br.example.org/sid/cnpj",
+        "system": "https://saude.gov.br/fhir/sid/cnpj",
         "value": "11222333000181"
       }
     ],

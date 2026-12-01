@@ -7,6 +7,8 @@ from typing import Any
 from app.domain import Patient
 from app.mappers.common import (
     LOCAL_NS,
+    SYSTEM_CNS,
+    SYSTEM_CPF,
     cep,
     compact,
     fhir_date,
@@ -18,10 +20,15 @@ from app.mappers.documentos import cns_provisorio, motivo_cns_invalido, motivo_c
 from app.mappers.notes import MappingResult, Notes
 from app.mappers.terminology import GENDER, MARITAL_STATUS, V2_0203, V3_ROLE_CODE
 
-BR_CORE_PATIENT = "https://hl7.org.br/fhir/core/StructureDefinition/br-core-patient"
-SYSTEM_CPF = "https://saude.gov.br/sid/cpf"
-SYSTEM_CNS = "https://saude.gov.br/sid/cns"
+# Canonical do perfil, não o endereço do site (hl7.org.br/fhir/core); ADR 0007
+BR_CORE_PATIENT = "https://br-core.saude.gov.br/fhir/StructureDefinition/br-core-patient"
 SYSTEM_PRONTUARIO = f"{LOCAL_NS}/sid/prontuario"
+
+__all__ = ["BR_CORE_PATIENT", "SYSTEM_CNS", "SYSTEM_CPF", "SYSTEM_PRONTUARIO", "map_patient"]
+
+# Tipos fixados pelas fatias identifier:cpf e identifier:cns do BR Core
+TIPO_CPF = {"coding": [{"system": V2_0203, "code": "TAX", "display": "Tax ID number"}]}
+TIPO_CNS = {"coding": [{"system": V2_0203, "code": "HC", "display": "Health Card Number"}]}
 
 SRC = "PACIENTE"
 
@@ -41,7 +48,14 @@ def _identifiers(p: Patient, notes: Notes) -> list[dict[str, Any]]:
         if motivo:
             notes.warning("Patient.identifier:cpf", f"identifier de CPF não emitido: {motivo}", f"{SRC}.NR_CPF")
         else:
-            ids.append({"use": "official", "system": SYSTEM_CPF, "value": "".join(filter(str.isdigit, p.cpf))})
+            ids.append(
+                {
+                    "use": "official",
+                    "type": TIPO_CPF,
+                    "system": SYSTEM_CPF,
+                    "value": "".join(filter(str.isdigit, p.cpf)),
+                }
+            )
             if p.cpf_shared:
                 notes.warning(
                     "Patient.identifier:cpf",
@@ -56,7 +70,7 @@ def _identifiers(p: Patient, notes: Notes) -> list[dict[str, Any]]:
         if motivo:
             notes.warning("Patient.identifier:cns", f"identifier de CNS não emitido: {motivo}", f"{SRC}.NR_CNS")
         else:
-            ids.append({"use": "official", "system": SYSTEM_CNS, "value": p.cns.strip()})
+            ids.append({"use": "official", "type": TIPO_CNS, "system": SYSTEM_CNS, "value": p.cns.strip()})
             if cns_provisorio(p.cns):
                 notes.info("Patient.identifier:cns", "CNS provisório (começa com 7, 8 ou 9)", f"{SRC}.NR_CNS")
     return ids
@@ -157,4 +171,24 @@ def map_patient(p: Patient) -> MappingResult:
         notes.info(
             "Patient.name", "nome em maiúsculas na origem convertido para capitalização normal", f"{SRC}.NM_PACIENTE"
         )
+
+    faltando = _faltas_br_core(recurso)
+    if faltando:
+        recurso["meta"] = None
+        notes.warning(
+            "Patient.meta.profile",
+            f"perfil BR Core não declarado: {'; '.join(faltando)}. Recurso emitido como Patient R4 base (ADR 0007)",
+            SRC,
+        )
     return MappingResult(compact(recurso), notes.freeze())
+
+
+def _faltas_br_core(recurso: dict[str, Any]) -> list[str]:
+    """Obrigatórios do br-core-patient que a origem pode não ter. O perfil só é declarado se nada faltar."""
+    faltas: list[str] = []
+    sistemas = {i.get("system") for i in recurso["identifier"]}
+    if not sistemas & {SYSTEM_CPF, SYSTEM_CNS}:
+        faltas.append("sem CPF nem CNS válidos (br-core-pat-2)")
+    if "gender" not in recurso:
+        faltas.append("sem sexo administrativo (gender 1..1)")
+    return faltas

@@ -17,8 +17,8 @@ node_modules/
 web/dist/
 
 # Validador FHIR (baixado em tempo de execução)
-validator/cache/
-validator/reports/
+validator/.cache/
+validator/report.json
 
 # Ambiente
 .env

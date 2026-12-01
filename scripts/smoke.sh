@@ -7,7 +7,7 @@
 set -uo pipefail
 
 BASE="${BASE_URL:-http://localhost:${API_PORT:-8090}}"
-CPF_SYSTEM="https://saude.gov.br/sid/cpf"
+CPF_SYSTEM="https://saude.gov.br/fhir/sid/cpf"
 TMP="$(mktemp)"
 trap 'rm -f "$TMP"' EXIT
 

@@ -722,6 +722,32 @@ class PostgresErpSource:
                 return _setor(linhas[0], prov) if linhas else None
         return None
 
+    async def search_practitioners(self, paging: Paging) -> Page[Practitioner]:
+        async with self.engine.connect() as conn:
+            total = await self._count(conn, "SELECT 1 FROM erp.prestador", {})
+            linhas = await self._all(conn, "SELECT * FROM erp.prestador ORDER BY cd_prestador" + _limite(paging))
+        return Page(tuple(_prestador(r) for r in linhas), total)
+
+    async def search_organizations(self, paging: Paging) -> Page[Organization]:
+        """Unidades (un-*) primeiro, depois setores (st-*), cada grupo pelo código."""
+        chaves = """
+            SELECT 0 AS grupo, cd_unidade AS cd FROM erp.unidade
+            UNION ALL
+            SELECT 1, cd_setor FROM erp.setor
+        """
+        async with self.engine.connect() as conn:
+            total = await self._count(conn, chaves, {})
+            pagina = await self._all(conn, f"SELECT * FROM ({chaves}) k ORDER BY grupo, cd" + _limite(paging))
+            unidades = [r["cd"] for r in pagina if r["grupo"] == 0]
+            setores = [r["cd"] for r in pagina if r["grupo"] == 1]
+            linhas_un = await self._all(
+                conn, "SELECT * FROM erp.unidade WHERE cd_unidade = ANY(:ids) ORDER BY cd_unidade", {"ids": unidades}
+            )
+            linhas_st = await self._all(
+                conn, "SELECT * FROM erp.setor WHERE cd_setor = ANY(:ids) ORDER BY cd_setor", {"ids": setores}
+            )
+        return Page(tuple([*(_unidade(r) for r in linhas_un), *(_setor(r) for r in linhas_st)]), total)
+
     # ---------------------------------------------------------- $everything
     async def patient_everything(self, patient_id: str) -> PatientRecord | None:
         cd = _id_numerico(patient_id)
