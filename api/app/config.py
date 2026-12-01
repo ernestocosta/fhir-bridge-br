@@ -1,0 +1,39 @@
+"""Configuração via variáveis de ambiente (.env)."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    database_url: str = "postgresql+asyncpg://fhirbridge:fhirbridge@localhost:5432/fhirbridge"
+    source_kind: Literal["postgres_erp"] = "postgres_erp"
+    cors_origins: str = "http://localhost:5173"
+    rate_limit_per_minute: int = 600
+    log_level: str = "INFO"
+    fhir_tz_offset: str = "-03:00"
+    public_base_url: str | None = None
+    db_pool_size: int = 5
+
+    @field_validator("database_url")
+    @classmethod
+    def _driver_async(cls, valor: str) -> str:
+        for prefixo in ("postgresql+psycopg://", "postgresql://", "postgres://"):
+            if valor.startswith(prefixo):
+                return "postgresql+asyncpg://" + valor[len(prefixo) :]
+        return valor
+
+    @property
+    def cors_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

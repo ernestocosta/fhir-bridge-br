@@ -236,7 +236,6 @@ class PatientSearch:
     name: str | None = None
     birthdate: tuple[DateFilter, ...] = ()
     sex_codes: tuple[str, ...] | None = None  # None = sem filtro; () = nada casa
-    include_null_sex: bool = False
     paging: Paging = field(default_factory=Paging)
 
 
