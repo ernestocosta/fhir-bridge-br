@@ -15,6 +15,8 @@ COPY --from=build /wheels /wheels
 RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
 WORKDIR /app
 COPY db/ db/
-COPY --chmod=755 seed/entrypoint.sh /app/entrypoint.sh
+COPY seed/entrypoint.sh /app/entrypoint.sh
+# remove CRLF caso o repositório tenha sido clonado no Windows com autocrlf
+RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod 755 /app/entrypoint.sh
 USER app
 ENTRYPOINT ["/app/entrypoint.sh"]

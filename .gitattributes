@@ -1,0 +1,11 @@
+# Normaliza tudo para LF no repositório e no checkout, inclusive no Windows.
+# Scripts shell com CRLF quebram dentro dos containers Linux.
+* text=auto eol=lf
+
+*.sh text eol=lf
+Dockerfile text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.jar binary
