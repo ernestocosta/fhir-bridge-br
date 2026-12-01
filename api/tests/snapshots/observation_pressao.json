@@ -1,0 +1,91 @@
+{
+  "notes": [
+    {
+      "element": "Observation.component",
+      "message": "PAS (8000101) e PAD (8000102) do mesmo momento agrupadas no painel 85354-9",
+      "severity": "info",
+      "source": "SINAL_VITAL"
+    }
+  ],
+  "resource": {
+    "category": [
+      {
+        "coding": [
+          {
+            "code": "vital-signs",
+            "display": "Vital Signs",
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "code": "85354-9",
+          "display": "Blood pressure panel with all children optional",
+          "system": "http://loinc.org"
+        }
+      ],
+      "text": "Blood pressure panel with all children optional"
+    },
+    "component": [
+      {
+        "code": {
+          "coding": [
+            {
+              "code": "8480-6",
+              "display": "Systolic blood pressure",
+              "system": "http://loinc.org"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "valueQuantity": {
+          "code": "mm[Hg]",
+          "system": "http://unitsofmeasure.org",
+          "unit": "mmHg",
+          "value": 142
+        }
+      },
+      {
+        "code": {
+          "coding": [
+            {
+              "code": "8462-4",
+              "display": "Diastolic blood pressure",
+              "system": "http://loinc.org"
+            }
+          ],
+          "text": "Diastolic blood pressure"
+        },
+        "valueQuantity": {
+          "code": "mm[Hg]",
+          "system": "http://unitsofmeasure.org",
+          "unit": "mmHg",
+          "value": 91
+        }
+      }
+    ],
+    "effectiveDateTime": "2025-11-25T04:09:00-03:00",
+    "encounter": {
+      "reference": "Encounter/4001929"
+    },
+    "id": "8000101",
+    "meta": {
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/vitalsigns"
+      ]
+    },
+    "performer": [
+      {
+        "reference": "Practitioner/3061"
+      }
+    ],
+    "resourceType": "Observation",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/100002"
+    }
+  }
+}

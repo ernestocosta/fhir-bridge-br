@@ -1,0 +1,93 @@
+{
+  "notes": [
+    {
+      "element": "MedicationRequest.status",
+      "message": "status 'active' derivado de prescrição='A' e item='A'",
+      "severity": "info",
+      "source": "PRESCRICAO.TP_STATUS + ITEM_PRESCRICAO.TP_STATUS"
+    },
+    {
+      "element": "MedicationRequest.medicationCodeableConcept",
+      "message": "produto emitido com código interno: não há terminologia brasileira de medicamentos mapeada nesta versão",
+      "severity": "info",
+      "source": "PRODUTO.CD_PRODUTO"
+    }
+  ],
+  "resource": {
+    "authoredOn": "2025-11-25T04:29:00-03:00",
+    "dispenseRequest": {
+      "validityPeriod": {
+        "end": "2025-11-26T04:29:00-03:00"
+      }
+    },
+    "dosageInstruction": [
+      {
+        "additionalInstruction": [
+          {
+            "text": "Diluir em 100ml sf 0,9%"
+          }
+        ],
+        "doseAndRate": [
+          {
+            "doseQuantity": {
+              "code": "g",
+              "system": "http://unitsofmeasure.org",
+              "unit": "g",
+              "value": 1
+            }
+          }
+        ],
+        "route": {
+          "coding": [
+            {
+              "code": "47625008",
+              "display": "Intravenous route",
+              "system": "http://snomed.info/sct"
+            },
+            {
+              "code": "EV",
+              "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-via-administracao"
+            }
+          ],
+          "text": "EV"
+        },
+        "sequence": 1,
+        "text": "1 G EV 12/12H",
+        "timing": {
+          "repeat": {
+            "frequency": 1,
+            "period": 12,
+            "periodUnit": "h"
+          }
+        }
+      }
+    ],
+    "encounter": {
+      "reference": "Encounter/4001929"
+    },
+    "groupIdentifier": {
+      "system": "https://fhir-bridge-br.example.org/sid/prescricao",
+      "value": "6000001"
+    },
+    "id": "6500001",
+    "intent": "order",
+    "medicationCodeableConcept": {
+      "coding": [
+        {
+          "code": "5004",
+          "display": "CEFTRIAXONA 1G FA",
+          "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-produto"
+        }
+      ],
+      "text": "CEFTRIAXONA 1 G"
+    },
+    "requester": {
+      "reference": "Practitioner/3001"
+    },
+    "resourceType": "MedicationRequest",
+    "status": "active",
+    "subject": {
+      "reference": "Patient/100002"
+    }
+  }
+}

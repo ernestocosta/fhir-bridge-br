@@ -1,0 +1,85 @@
+{
+  "notes": [
+    {
+      "element": "Practitioner.telecom",
+      "message": "telefone normalizado de '91988887777'",
+      "severity": "info",
+      "source": "PRESTADOR.NR_TELEFONE"
+    },
+    {
+      "element": "Practitioner.qualification",
+      "message": "CBO emitido com sistema local: o CodeSystem de CBO da RNDS não foi incorporado nesta versão",
+      "severity": "info",
+      "source": "PRESTADOR.CD_CBO"
+    }
+  ],
+  "resource": {
+    "active": true,
+    "gender": "male",
+    "id": "3001",
+    "identifier": [
+      {
+        "system": "https://fhir-bridge-br.example.org/sid/conselho/crm/pa",
+        "type": {
+          "coding": [
+            {
+              "code": "MD",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+            }
+          ]
+        },
+        "use": "official",
+        "value": "12345"
+      },
+      {
+        "system": "https://saude.gov.br/sid/cpf",
+        "value": "52998224725"
+      }
+    ],
+    "name": [
+      {
+        "family": "Santos",
+        "given": [
+          "Joao",
+          "Pedro",
+          "dos"
+        ],
+        "text": "Joao Pedro dos Santos",
+        "use": "official"
+      }
+    ],
+    "qualification": [
+      {
+        "code": {
+          "coding": [
+            {
+              "code": "225125",
+              "display": "CLINICA MEDICA",
+              "system": "https://fhir-bridge-br.example.org/CodeSystem/cbo"
+            }
+          ],
+          "text": "CRM-PA CLINICA MEDICA"
+        },
+        "identifier": [
+          {
+            "system": "https://fhir-bridge-br.example.org/sid/conselho/crm/pa",
+            "value": "12345"
+          }
+        ]
+      }
+    ],
+    "resourceType": "Practitioner",
+    "telecom": [
+      {
+        "system": "phone",
+        "use": "work",
+        "value": "+55 91 98888-7777"
+      },
+      {
+        "system": "email",
+        "use": "work",
+        "value": "joao.santos@example.org"
+      }
+    ]
+  }
+}

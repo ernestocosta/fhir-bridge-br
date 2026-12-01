@@ -1,0 +1,65 @@
+{
+  "notes": [
+    {
+      "element": "Organization.identifier:cnes",
+      "message": "CNES fictício (dados sintéticos)",
+      "severity": "info",
+      "source": "UNIDADE.NR_CNES"
+    },
+    {
+      "element": "Organization.telecom",
+      "message": "telefone normalizado de '9130000000'",
+      "severity": "info",
+      "source": "UNIDADE.NR_TELEFONE"
+    }
+  ],
+  "resource": {
+    "active": true,
+    "address": [
+      {
+        "city": "Belem",
+        "country": "BR",
+        "line": [
+          "AV. FICTICIA DAS MANGUEIRAS, 1000"
+        ],
+        "postalCode": "66000-000",
+        "state": "PA",
+        "use": "work"
+      }
+    ],
+    "alias": [
+      "Hospital Santa Aurora (ficticio)"
+    ],
+    "id": "un-1",
+    "identifier": [
+      {
+        "system": "https://saude.gov.br/sid/cnes",
+        "value": "9123456"
+      },
+      {
+        "system": "https://fhir-bridge-br.example.org/sid/cnpj",
+        "value": "11222333000181"
+      }
+    ],
+    "name": "Hospital Sintetico Santa Aurora",
+    "resourceType": "Organization",
+    "telecom": [
+      {
+        "system": "phone",
+        "use": "work",
+        "value": "+55 91 3000-0000"
+      }
+    ],
+    "type": [
+      {
+        "coding": [
+          {
+            "code": "prov",
+            "display": "Healthcare Provider",
+            "system": "http://terminology.hl7.org/CodeSystem/organization-type"
+          }
+        ]
+      }
+    ]
+  }
+}

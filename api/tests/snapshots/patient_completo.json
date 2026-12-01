@@ -1,0 +1,133 @@
+{
+  "notes": [
+    {
+      "element": "Patient.telecom",
+      "message": "telefone normalizado de '9134987803'",
+      "severity": "info",
+      "source": "PACIENTE.NR_FONE"
+    },
+    {
+      "element": "Patient.telecom",
+      "message": "telefone normalizado de '(91) 98830-7450'",
+      "severity": "info",
+      "source": "PACIENTE.NR_CELULAR"
+    },
+    {
+      "element": "Patient.name",
+      "message": "nome em maiúsculas na origem convertido para capitalização normal",
+      "severity": "info",
+      "source": "PACIENTE.NM_PACIENTE"
+    }
+  ],
+  "resource": {
+    "active": true,
+    "address": [
+      {
+        "city": "Belem",
+        "country": "BR",
+        "district": "Vila Mangueiras",
+        "line": [
+          "Vereda Pacheco",
+          "3274",
+          "Apto 125"
+        ],
+        "postalCode": "66776-612",
+        "state": "PA",
+        "type": "physical",
+        "use": "home"
+      }
+    ],
+    "birthDate": "2003-04-12",
+    "contact": [
+      {
+        "name": {
+          "text": "Bella Oliveira Azevedo"
+        },
+        "relationship": [
+          {
+            "coding": [
+              {
+                "code": "MTH",
+                "display": "mother",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "gender": "female",
+    "id": "100002",
+    "identifier": [
+      {
+        "system": "https://fhir-bridge-br.example.org/sid/prontuario",
+        "type": {
+          "coding": [
+            {
+              "code": "MR",
+              "display": "Medical record number",
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203"
+            }
+          ]
+        },
+        "use": "usual",
+        "value": "100002"
+      },
+      {
+        "system": "https://saude.gov.br/sid/cpf",
+        "use": "official",
+        "value": "52998224725"
+      },
+      {
+        "system": "https://saude.gov.br/sid/cns",
+        "use": "official",
+        "value": "127398590140003"
+      }
+    ],
+    "maritalStatus": {
+      "coding": [
+        {
+          "code": "D",
+          "display": "Divorced",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus"
+        }
+      ]
+    },
+    "meta": {
+      "profile": [
+        "https://hl7.org.br/fhir/core/StructureDefinition/br-core-patient"
+      ]
+    },
+    "name": [
+      {
+        "family": "Dias",
+        "given": [
+          "Maria",
+          "Novaes",
+          "da",
+          "Silva"
+        ],
+        "text": "Maria Novaes da Silva Dias",
+        "use": "official"
+      }
+    ],
+    "resourceType": "Patient",
+    "telecom": [
+      {
+        "system": "phone",
+        "use": "home",
+        "value": "+55 91 3498-7803"
+      },
+      {
+        "system": "phone",
+        "use": "mobile",
+        "value": "+55 91 98830-7450"
+      },
+      {
+        "system": "email",
+        "use": "home",
+        "value": "maria.dias56@example.com"
+      }
+    ]
+  }
+}

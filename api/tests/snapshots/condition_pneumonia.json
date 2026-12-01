@@ -1,0 +1,71 @@
+{
+  "notes": [
+    {
+      "element": "Condition.code",
+      "message": "CID-10 'J189' reformatado para 'J18.9' no sistema ICD-10",
+      "severity": "info",
+      "source": "DIAGNOSTICO_ATENDIMENTO.CD_CID"
+    },
+    {
+      "element": "Condition.clinicalStatus",
+      "message": "omitido: o ERP não registra resolução do diagnóstico (permitido para encounter-diagnosis)",
+      "severity": "info",
+      "source": "DIAGNOSTICO_ATENDIMENTO"
+    },
+    {
+      "element": "Condition",
+      "message": "diagnóstico principal: rank 1 em Encounter.diagnosis",
+      "severity": "info",
+      "source": "DIAGNOSTICO_ATENDIMENTO.TP_DIAGNOSTICO"
+    }
+  ],
+  "resource": {
+    "category": [
+      {
+        "coding": [
+          {
+            "code": "encounter-diagnosis",
+            "display": "Encounter Diagnosis",
+            "system": "http://terminology.hl7.org/CodeSystem/condition-category"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "code": "J18.9",
+          "display": "Pneumonia não especificada",
+          "system": "http://hl7.org/fhir/sid/icd-10"
+        },
+        {
+          "code": "J189",
+          "display": "Pneumonia não especificada",
+          "system": "http://www.saude.gov.br/fhir/r4/CodeSystem/BRCID10"
+        }
+      ],
+      "text": "Pneumonia não especificada"
+    },
+    "encounter": {
+      "reference": "Encounter/4001929"
+    },
+    "id": "7000001",
+    "recordedDate": "2025-11-25",
+    "recorder": {
+      "reference": "Practitioner/3001"
+    },
+    "resourceType": "Condition",
+    "subject": {
+      "reference": "Patient/100002"
+    },
+    "verificationStatus": {
+      "coding": [
+        {
+          "code": "confirmed",
+          "display": "Confirmed",
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+        }
+      ]
+    }
+  }
+}

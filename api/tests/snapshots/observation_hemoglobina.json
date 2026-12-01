@@ -1,0 +1,69 @@
+{
+  "notes": [],
+  "resource": {
+    "category": [
+      {
+        "coding": [
+          {
+            "code": "laboratory",
+            "display": "Laboratory",
+            "system": "http://terminology.hl7.org/CodeSystem/observation-category"
+          }
+        ]
+      }
+    ],
+    "code": {
+      "coding": [
+        {
+          "code": "718-7",
+          "display": "Hemoglobin [Mass/volume] in Blood",
+          "system": "http://loinc.org"
+        },
+        {
+          "code": "1001",
+          "display": "HEMOGLOBINA",
+          "system": "https://fhir-bridge-br.example.org/CodeSystem/erp-exame"
+        }
+      ],
+      "text": "Hemoglobin [Mass/volume] in Blood"
+    },
+    "effectiveDateTime": "2025-11-25T04:49:00-03:00",
+    "encounter": {
+      "reference": "Encounter/4001929"
+    },
+    "id": "9000001",
+    "issued": "2025-11-25T09:30:00-03:00",
+    "performer": [
+      {
+        "reference": "Practitioner/3002"
+      }
+    ],
+    "referenceRange": [
+      {
+        "high": {
+          "code": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "unit": "g/dL",
+          "value": 17.5
+        },
+        "low": {
+          "code": "g/dL",
+          "system": "http://unitsofmeasure.org",
+          "unit": "g/dL",
+          "value": 12.0
+        }
+      }
+    ],
+    "resourceType": "Observation",
+    "status": "final",
+    "subject": {
+      "reference": "Patient/100002"
+    },
+    "valueQuantity": {
+      "code": "g/dL",
+      "system": "http://unitsofmeasure.org",
+      "unit": "g/dL",
+      "value": 13.4
+    }
+  }
+}

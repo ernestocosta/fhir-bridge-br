@@ -1,0 +1,87 @@
+{
+  "notes": [
+    {
+      "element": "Encounter.period.start",
+      "message": "DT_ATENDIMENTO + HR_ATENDIMENTO combinados com fuso -03:00",
+      "severity": "info",
+      "source": "ATENDIMENTO.DT_ATENDIMENTO"
+    }
+  ],
+  "resource": {
+    "class": {
+      "code": "IMP",
+      "display": "inpatient encounter",
+      "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+    },
+    "diagnosis": [
+      {
+        "condition": {
+          "reference": "Condition/7000001"
+        },
+        "rank": 1
+      },
+      {
+        "condition": {
+          "reference": "Condition/7000002"
+        },
+        "rank": 2,
+        "use": {
+          "coding": [
+            {
+              "code": "CM",
+              "display": "Comorbidity diagnosis",
+              "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role"
+            }
+          ]
+        }
+      }
+    ],
+    "hospitalization": {
+      "dischargeDisposition": {
+        "coding": [
+          {
+            "code": "home",
+            "display": "Home",
+            "system": "http://terminology.hl7.org/CodeSystem/discharge-disposition"
+          }
+        ]
+      }
+    },
+    "id": "4001929",
+    "participant": [
+      {
+        "individual": {
+          "reference": "Practitioner/3001"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "code": "ATND",
+                "display": "attender",
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "period": {
+      "end": "2025-11-30T10:15:00-03:00",
+      "start": "2025-11-25T03:49:00-03:00"
+    },
+    "reasonCode": [
+      {
+        "text": "Internacao para tratamento clinico"
+      }
+    ],
+    "resourceType": "Encounter",
+    "serviceProvider": {
+      "reference": "Organization/st-11"
+    },
+    "status": "finished",
+    "subject": {
+      "reference": "Patient/100002"
+    }
+  }
+}

@@ -10,7 +10,7 @@
 ## Estado atual
 
 - [x] Fase 1: schema de origem (`db/`) e gerador de dados sintéticos (`seed/`)
-- [ ] Fase 2: camada de mapeamento FHIR
+- [x] Fase 2: camada de mapeamento FHIR (`api/app/mappers`)
 - [ ] Fase 3: API FHIR somente leitura
 - [ ] Fase 4: validação oficial e CI
 - [ ] Fase 5: explorador web
