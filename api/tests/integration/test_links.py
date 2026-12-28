@@ -68,3 +68,12 @@ async def test_mascara_ligada_esconde_em_todas_as_respostas(banco, sql) -> None:
             texto = (await c.get(rota)).text
             assert cpf not in texto and fone not in texto
             assert f"{cpf[:3]}******{cpf[-2:]}" in texto
+
+
+async def test_sessao_do_banco_e_somente_leitura(app) -> None:
+    from sqlalchemy import text
+    from sqlalchemy.exc import DBAPIError
+
+    async with app.state.source.engine.connect() as conn:
+        with pytest.raises(DBAPIError, match="read-only"):
+            await conn.execute(text("CREATE TABLE erp.nao_pode (x int)"))

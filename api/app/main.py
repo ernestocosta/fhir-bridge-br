@@ -46,7 +46,11 @@ def create_app(settings: Settings | None = None, source: SourceRepository | None
     )
     app.state.settings = settings
 
-    app.add_middleware(RequestMiddleware, rate_limit_per_minute=settings.rate_limit_per_minute)
+    app.add_middleware(
+        RequestMiddleware,
+        rate_limit_per_minute=settings.rate_limit_per_minute,
+        cdn_cache_seconds=settings.cdn_cache_seconds,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_list,

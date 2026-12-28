@@ -62,7 +62,7 @@ export function App() {
       <footer>
         <div className="largura">
           <p>
-            <strong>364 recursos conferidos, nenhum erro.</strong> Resultado do validador oficial da HL7 em 1º de
+            <strong>364 recursos conferidos, nenhum erro.</strong> Resultado do validador oficial da HL7 em 28 de
             dezembro de 2026.
           </p>
           <p>

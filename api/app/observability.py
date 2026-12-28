@@ -58,9 +58,10 @@ def _cliente(request: Request) -> str:
 class RequestMiddleware(BaseHTTPMiddleware):
     """Loga cada request em JSON, propaga X-Request-ID e aplica rate limit por IP."""
 
-    def __init__(self, app: ASGIApp, rate_limit_per_minute: int = 600) -> None:
+    def __init__(self, app: ASGIApp, rate_limit_per_minute: int = 600, cdn_cache_seconds: int = 0) -> None:
         super().__init__(app)
         self.limite = rate_limit_per_minute
+        self.cache_cdn = cdn_cache_seconds
         self._janelas: dict[str, tuple[int, int]] = {}
 
     def _excedeu(self, cliente: str) -> bool:
@@ -92,6 +93,9 @@ class RequestMiddleware(BaseHTTPMiddleware):
             resposta = await call_next(request)
 
         resposta.headers["X-Request-ID"] = request_id
+        if self.cache_cdn > 0 and resposta.status_code == 200 and request.url.path.startswith(("/fhir/", "/api/")):
+            # só a CDN guarda (o navegador não), e cada publicação começa com o cache vazio
+            resposta.headers["CDN-Cache-Control"] = f"public, max-age={self.cache_cdn}"
         logger.info(
             "request",
             extra={

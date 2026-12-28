@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,14 +22,22 @@ class Settings(BaseSettings):
     public_base_url: str | None = None
     mask_documents: bool = False
     db_pool_size: int = 5
+    # segundos que a CDN pode guardar as respostas de /fhir e /api (0 desliga)
+    cdn_cache_seconds: int = 0
 
     @field_validator("database_url")
     @classmethod
     def _driver_async(cls, valor: str) -> str:
         for prefixo in ("postgresql+psycopg://", "postgresql://", "postgres://"):
             if valor.startswith(prefixo):
-                return "postgresql+asyncpg://" + valor[len(prefixo) :]
-        return valor
+                valor = "postgresql+asyncpg://" + valor[len(prefixo) :]
+                break
+        partes = urlsplit(valor)
+        if not partes.query:
+            return valor
+        # provedores gerenciados entregam parâmetros da libpq, que o asyncpg não conhece
+        query = [("ssl" if k == "sslmode" else k, v) for k, v in parse_qsl(partes.query) if k != "channel_binding"]
+        return urlunsplit(partes._replace(query=urlencode(query)))
 
     @property
     def cors_list(self) -> list[str]:
