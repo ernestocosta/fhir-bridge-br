@@ -298,6 +298,40 @@ def _rules(resource: dict[str, Any], rows: Sequence[SourceRow]) -> tuple[Rule, .
     }.get(tipo, ())
 
 
+_SELETOR = re.compile(r"\[[^\]]*\]")
+_GRUPOS: tuple[tuple[str, tuple[str, ...], tuple[Rule, ...]], ...] = (
+    # recurso, tabelas das colunas sem prefixo, regras
+    ("Patient", ("PACIENTE",), PATIENT),
+    ("Encounter", ("ATENDIMENTO",), ENCOUNTER),
+    ("Condition", ("DIAGNOSTICO_ATENDIMENTO",), CONDITION),
+    ("Observation", (), (*VITAL_SIMPLES, *PRESSAO, *EXAME)),
+    ("MedicationRequest", (), MEDICATION_REQUEST),
+    ("Practitioner", ("PRESTADOR",), PRACTITIONER),
+    ("Organization", ("UNIDADE", "SETOR"), ORGANIZATION),
+)
+
+
+def destinos_por_coluna(existentes: dict[str, set[str]]) -> dict[tuple[str, str], list[str]]:
+    """(TABELA, COLUNA) -> elementos FHIR que ela alimenta, como `Patient.birthDate`.
+
+    `existentes` traz as colunas de cada tabela, para uma regra sem prefixo só valer onde a coluna existe.
+    """
+    saida: dict[tuple[str, str], list[str]] = {}
+    for recurso, padrao, regras in _GRUPOS:
+        for regra in regras:
+            for origem in regra.sources:
+                tabela, _, coluna = origem.rpartition(".")
+                for t in (tabela.partition("#")[0],) if tabela else padrao:
+                    if coluna not in existentes.get(t, ()):
+                        continue
+                    lista = saida.setdefault((t, coluna), [])
+                    for alvo in regra.targets:
+                        nome = f"{recurso}.{_SELETOR.sub('', alvo)}"
+                        if nome not in lista:
+                            lista.append(nome)
+    return saida
+
+
 _PASSO = re.compile(r"([^.\[\]]+)|\[([^\]]+)\]")
 
 

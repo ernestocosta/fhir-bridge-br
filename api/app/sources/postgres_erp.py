@@ -37,6 +37,7 @@ from app.domain import (
     Practitioner,
     SourceRecord,
 )
+from app.sources.postgres_schema import ler_estrutura
 
 Row = Mapping[str, Any]
 
@@ -418,6 +419,9 @@ class PostgresErpSource:
 
     async def close(self) -> None:
         await self.engine.dispose()
+
+    async def describe_schema(self) -> list[dict[str, Any]]:
+        return await ler_estrutura(self.engine)
 
     async def ping(self) -> bool:
         try:

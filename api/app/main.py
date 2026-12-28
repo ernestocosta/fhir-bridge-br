@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -16,7 +17,7 @@ from app import __version__
 from app.config import Settings, get_settings
 from app.fhir.outcome import FhirError, outcome_response
 from app.observability import HeadAsGetMiddleware, RequestMiddleware, configure_logging
-from app.routers import fhir, health, mapping
+from app.routers import fhir, health, mapping, schema
 from app.sources import SourceRepository, build_source
 
 logger = logging.getLogger("fhir_bridge")
@@ -80,6 +81,9 @@ def create_app(settings: Settings | None = None, source: SourceRepository | None
 
     app.include_router(health.router)
     app.include_router(mapping.router)
+    # fora do computador de quem desenvolve a rota nem é criada; VERCEL é definida pela própria plataforma
+    if settings.schema_view and not os.environ.get("VERCEL"):
+        app.include_router(schema.router)
     app.include_router(fhir.router)
     return app
 

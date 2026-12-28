@@ -7,7 +7,7 @@ A API e os mappers nunca sabem de onde os dados vieram.
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 from app.domain import (
     Condition,
@@ -55,6 +55,10 @@ class SourceRepository(Protocol):
     async def get_practitioner(self, practitioner_id: str) -> Practitioner | None: ...
 
     async def get_organization(self, organization_id: str) -> Organization | None: ...
+
+    async def describe_schema(self) -> list[dict[str, Any]]:
+        """Tabelas, colunas e chaves da origem, para a tela local da estrutura do banco."""
+        ...
 
     async def search_practitioners(self, paging: Paging) -> Page[Practitioner]: ...
 

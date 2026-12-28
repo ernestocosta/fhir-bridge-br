@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     fhir_tz_offset: str = "-03:00"
     public_base_url: str | None = None
     mask_documents: bool = False
+    # estrutura do banco em /api/schema: só para uso no próprio computador (ADR 0015)
+    schema_view: bool = False
     db_pool_size: int = 5
     # segundos que a CDN pode guardar as respostas de /fhir e /api (0 desliga)
     cdn_cache_seconds: int = 0
