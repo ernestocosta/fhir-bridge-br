@@ -16,7 +16,7 @@
 - [x] Fase 2: camada de mapeamento FHIR (`api/app/mappers`)
 - [x] Fase 3: API FHIR somente leitura (`api/`)
 - [x] Fase 4: validação oficial e CI
-- [ ] Fase 5: explorador web
+- [x] Fase 5: explorador web (`web/`)
 - [ ] Fase 6: documentação e entrega
 
 ## Rodando
@@ -30,6 +30,7 @@ bash scripts/smoke.sh
 
 | O quê | Onde |
 |---|---|
+| Explorador web | http://localhost:5173 |
 | CapabilityStatement | http://localhost:8090/fhir/metadata |
 | Swagger | http://localhost:8090/docs |
 | Visão de mapeamento | http://localhost:8090/api/mapping/Patient/100002 |
@@ -44,6 +45,17 @@ docker compose run --rm --build api-tests
 O `--build` garante que a imagem de testes reflita o código atual. Não rode
 `docker compose exec api pytest`: a imagem `runtime` da API não tem as
 dependências de desenvolvimento (pytest, httpx, mypy) instaladas.
+
+Explorador web em modo de desenvolvimento, com a API de pé:
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Numa demonstração aberta na internet, use `MASK_DOCUMENTS=true`: CPF, CNS e
+telefone saem com o meio escondido ([ADR 0014](docs/adr/0014-documentos-mascarados-na-demonstracao.md)).
 
 ## Validação oficial (HL7 FHIR Validator)
 
@@ -70,10 +82,11 @@ terminologia). Resultado atual: [validator/REPORT.md](validator/REPORT.md).
 
 1. `ruff check` e `ruff format --check`
 2. `mypy --strict` em `api/app/mappers`
-3. `docker compose up -d db api` e seed
-4. `api-tests` com cobertura mínima de 80% em `app/mappers`
-5. `scripts/smoke.sh`
-6. `validator/run.sh` (falha com qualquer issue `error` do validador)
+3. tipos, testes e build de `web`
+4. `docker compose up -d db api web` e seed
+5. `api-tests` com cobertura mínima de 80% em `app/mappers`
+6. `scripts/smoke.sh`, direto na API e pelo explorador
+7. `validator/run.sh` (falha com qualquer issue `error` do validador)
 
 `report.json`, `REPORT.md` e `coverage.xml` ficam como artefatos da execução,
 e o `REPORT.md` também aparece no resumo do job.

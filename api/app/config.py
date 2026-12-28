@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     fhir_tz_offset: str = "-03:00"
     public_base_url: str | None = None
+    mask_documents: bool = False
     db_pool_size: int = 5
 
     @field_validator("database_url")

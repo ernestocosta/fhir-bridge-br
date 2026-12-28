@@ -6,7 +6,9 @@ from typing import Any
 
 from fastapi import APIRouter
 
+from app.fhir.masking import mask_resource, mask_row, mask_text
 from app.fhir.outcome import FhirError, NotFound
+from app.mappers.links import build_links
 from app.routers.deps import SettingsDep, SourceDep
 from app.routers.fhir import leitores
 
@@ -28,11 +30,20 @@ async def mapping(
     if objeto is None:
         raise NotFound(resource_type, resource_id)
     resultado = mapear(objeto)
+    linhas = [(r.table, r.row) for r in objeto.provenance]
+    recurso, notas = resultado.resource, resultado.notes_as_dicts()
+    links = build_links(recurso, linhas)
+    if settings.mask_documents:
+        brutas = [linha for _, linha in linhas]
+        notas = [{**n, "message": mask_text(n["message"], brutas)} for n in notas]
+        linhas = [(tabela, mask_row(linha)) for tabela, linha in linhas]
+        recurso = mask_resource(recurso)
     return {
         "resourceType": resource_type,
         "id": resource_id,
         "source_kind": settings.source_kind,
-        "source_rows": [{"table": r.table, "row": r.row} for r in objeto.provenance],
-        "fhir_resource": resultado.resource,
-        "mapping_notes": resultado.notes_as_dicts(),
+        "source_rows": [{"table": tabela, "row": linha} for tabela, linha in linhas],
+        "fhir_resource": recurso,
+        "links": links,
+        "mapping_notes": notas,
     }
