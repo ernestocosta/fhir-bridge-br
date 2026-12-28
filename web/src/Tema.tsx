@@ -16,7 +16,7 @@ export function BotaoTema() {
 
   useEffect(() => {
     document.documentElement.dataset.tema = tema
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'escuro' ? '#0d1228' : '#1d3aa9')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'escuro' ? '#14171b' : '#2b2f36')
   }, [tema])
 
   useEffect(() => {
