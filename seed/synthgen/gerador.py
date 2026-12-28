@@ -801,6 +801,11 @@ class Gerador:
         for cd_produto in self._itens_para(a, cids):
             pr = produtos[cd_produto]
             intervalo = pr.intervalo_horas
+            observacao = (
+                self.rng.choice((None, None, None, cat.OBS_DILUIR, cat.OBS_REFEICAO)) if pr.medicamento else None
+            )
+            if observacao != cat.OBSERVACOES_POR_PRODUTO.get(cd_produto):
+                observacao = None  # filtra depois do sorteio para não mudar o resto da base
             self._add(
                 "item_prescricao",
                 {
@@ -815,9 +820,7 @@ class Gerador:
                     "nr_intervalo_horas": None if intervalo is None or self._chance(0.1) else intervalo,
                     "nr_dias": nr_dias if pr.medicamento else None,
                     "sn_se_necessario": "S" if pr.se_necessario else "N",
-                    "ds_observacao": self.rng.choice((None, None, None, "DILUIR EM 100ML SF 0,9%", "APOS AS REFEICOES"))
-                    if pr.medicamento
-                    else None,
+                    "ds_observacao": observacao,
                     "tp_status": "S" if self._chance(0.05) else "A",
                 },
             )

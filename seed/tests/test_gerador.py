@@ -186,3 +186,12 @@ def test_partos_somente_em_mulheres(ds: Dataset) -> None:
     for d in ds.tabelas["diagnostico_atendimento"]:
         if d["cd_cid"] in ("O80", "Z349"):
             assert pacientes[atendimentos[d["cd_atendimento"]]["cd_paciente"]]["tp_sexo"] == "F"
+
+
+def test_observacao_combina_com_a_via(ds: Dataset) -> None:
+    vias = {"DILUIR EM 100ML SF 0,9%": "EV", "APOS AS REFEICOES": "VO"}
+    com_observacao = [i for i in ds.tabelas["item_prescricao"] if i["ds_observacao"]]
+    assert {i["ds_observacao"] for i in com_observacao} == set(vias)
+    for i in com_observacao:
+        assert i["ds_via"] == vias[i["ds_observacao"]], i
+        assert i["cd_produto"] != 5012, "soro não se dilui em soro"
