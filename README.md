@@ -87,7 +87,12 @@ docker compose run --rm seed
 | Explorador | http://localhost:5173 |
 | Swagger | http://localhost:8090/docs |
 | Um paciente em FHIR | http://localhost:8090/fhir/Patient/100270 |
+| Estrutura do banco | http://localhost:5173/#estrutura |
 | Adminer (opcional) | `docker compose up -d adminer` e http://localhost:8081 |
+
+A tela da estrutura mostra as tabelas, as chaves e em que campo FHIR cada coluna
+vira. Ela só existe no ambiente local: o site público não leva a tela nem a rota
+([ADR 0015](docs/adr/0015-estrutura-do-banco-so-local.md)).
 
 Para mudar portas ou senhas, copie `.env.example` para `.env`. A senha do banco
 só vale na criação do volume. Se a API ficar `unhealthy` depois de você trocar a

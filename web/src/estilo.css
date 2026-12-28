@@ -10,8 +10,28 @@
   --sobre-azul: #cfd9ff;
   --secundario: #4a5687;
   --erro: #b3122a;
+  --sobre-marca: #111c4a;
+  --erro-na-marca: #b3122a;
+  --elo: #1d3aa9;
+  --fio: #8fa2e6;
+  --rodape: #111c4a;
   --mono: 'IBM Plex Mono', monospace;
   --borda: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px));
+}
+
+/* noite: o azul do banco continua, o papel apaga e o marca-texto segue aceso */
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+  --azul: #1b3390;
+  --azul-claro: #2a46ab;
+  --tinta: #e8ecff;
+  --papel: #0d1228;
+  --vao: #1a2145;
+  --secundario: #a7b2de;
+  --erro: #ff8e9a;
+  --elo: #a3b6ff;
+  --fio: #56689f;
+  --rodape: #080b1a;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -24,7 +44,7 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--marca); color: var(--tinta); }
+::selection { background: var(--marca); color: var(--sobre-marca); }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
 
 button {
@@ -50,7 +70,10 @@ code { font-family: var(--mono); font-size: 13px; }
   gap: 16px 64px;
   align-items: end;
 }
-.nome { grid-column: 1 / -1; font-weight: 700; }
+.nome { grid-column: 1 / -1; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.tema { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--secundario); }
+.tema:hover { color: var(--tinta); }
+.tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 h1 {
   margin: 0;
   font-size: clamp(34px, 4.2vw, 56px);
@@ -71,11 +94,13 @@ nav a {
   text-decoration: none;
   border-bottom: 4px solid transparent;
 }
+nav .so-local { margin-left: auto; }
 nav a:hover { color: var(--tinta); }
-nav a[aria-current] { color: var(--tinta); border-color: var(--azul); }
+nav a[aria-current] { color: var(--tinta); border-color: var(--elo); }
 
 /* faixa com a tradução escolhida */
-.faixa { background: var(--marca); }
+.faixa { background: var(--marca); color: var(--sobre-marca); }
+.faixa .recusado { color: var(--erro-na-marca); }
 .faixa .largura {
   display: grid;
   grid-template-columns: minmax(0, auto) 40px minmax(0, auto) minmax(260px, 1fr);
@@ -135,13 +160,14 @@ h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 .linha:hover { background: var(--vao); }
 .banco .linha:hover { background: var(--azul-claro); }
 .banco .linha span:first-child { color: var(--sobre-azul); }
-.duo .linha[aria-pressed='true'] { background: var(--marca); color: var(--tinta); }
-.duo .linha[aria-pressed='true'] span:first-child { color: var(--tinta); }
+.duo .linha[aria-pressed='true'] { background: var(--marca); color: var(--sobre-marca); }
+.duo .linha[aria-pressed='true'] span:first-child { color: var(--sobre-marca); }
+.duo .linha.recusado[aria-pressed='true'] span:last-child { color: var(--erro-na-marca); }
 
 .resto { margin: 0; padding: 16px 14px 0; font-size: 14px; color: var(--sobre-azul); }
 
 .fios { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.fios path { fill: none; stroke: #8fa2e6; stroke-width: 1.25; }
+.fios path { fill: none; stroke: var(--fio); stroke-width: 1.25; }
 .fios .ativo {
   stroke: var(--tinta);
   stroke-width: 3;
@@ -152,9 +178,9 @@ h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 
 .alternar { display: flex; flex: none; border: 1.5px solid var(--tinta); border-radius: 6px; overflow: hidden; }
 .alternar button { min-height: 40px; padding: 0 14px; font-size: 14px; font-weight: 600; }
-.alternar [aria-pressed='true'] { background: var(--tinta); color: #fff; }
-.alternar :focus-visible { outline-offset: -4px; outline-color: var(--azul); }
-.alternar [aria-pressed='true']:focus-visible { outline-color: var(--marca); }
+.alternar [aria-pressed='true'] { background: var(--tinta); color: var(--papel); }
+.alternar :focus-visible { outline-offset: -4px; outline-color: var(--elo); }
+.alternar [aria-pressed='true']:focus-visible { outline-color: var(--papel); }
 
 .json {
   max-height: 640px;
@@ -162,17 +188,17 @@ h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
   font: 13px/1.65 var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  scrollbar-color: var(--azul) var(--vao);
+  scrollbar-color: var(--elo) var(--vao);
 }
 .json div { padding-inline: 14px; border-radius: 3px; }
-.json i { font-style: normal; color: var(--azul); }
-.json .marcada { background: var(--marca); }
+.json i { font-style: normal; color: var(--elo); }
+.json .marcada, .json .marcada i { background: var(--marca); color: var(--sobre-marca); }
 
 .aviso { min-height: 60vh; padding-block: 48px; background: var(--vao); }
 .aviso p { margin: 0 0 20px; max-width: 48ch; font-size: 20px; }
-.aviso button { min-height: 44px; padding: 0 20px; border-radius: 6px; background: var(--tinta); color: #fff; font-weight: 600; }
+.aviso button { min-height: 44px; padding: 0 20px; border-radius: 6px; background: var(--tinta); color: var(--papel); font-weight: 600; }
 
-footer { background: var(--tinta); }
+footer { background: var(--rodape); }
 footer .largura { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 48px; padding-block: 28px; }
 footer p { margin: 0; color: var(--sobre-azul); font-size: 15px; }
 footer strong { color: #fff; }
@@ -185,6 +211,7 @@ footer strong { color: #fff; }
   .topo { grid-template-columns: minmax(0, 1fr); padding-block: 20px 16px; }
   nav .largura { flex-wrap: nowrap; gap: 22px; overflow-x: auto; scrollbar-width: none; }
   nav a { flex: none; }
+  nav .so-local { margin-left: 0; }
   nav a:focus-visible { outline-offset: -3px; }
   .duo { display: block; }
   .fhir { padding: 16px 16px 40px; }
@@ -201,7 +228,7 @@ footer strong { color: #fff; }
 .pares small { display: block; font: 13px/1.4 var(--mono); color: var(--secundario); overflow-wrap: anywhere; }
 .pares .origem small { color: var(--sobre-azul); }
 .pares b { display: block; font: 600 16px/1.4 var(--mono); overflow-wrap: anywhere; }
-.pares p { margin: 0; padding: 10px 14px 12px; background: var(--marca); font-size: 15px; line-height: 1.4; }
+.pares p { margin: 0; padding: 10px 14px 12px; background: var(--marca); color: var(--sobre-marca); font-size: 15px; line-height: 1.4; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

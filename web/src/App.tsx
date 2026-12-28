@@ -1,9 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useMapeamento } from './api'
+import { useEsquema } from './esquema'
 import { EXEMPLOS, indiceDaAncora } from './exemplos'
 import { Explorador } from './Explorador'
+import { BotaoTema } from './Tema'
+
+// Fora do computador local esta condição é falsa já na montagem do pacote, e a tela
+// da estrutura do banco nem entra nele (docs/adr/0015-estrutura-do-banco-so-local.md)
+const LOCAL = import.meta.env.VITE_ESTRUTURA === '1'
+const Tela = LOCAL ? lazy(() => import('./Estrutura')) : null
 
 export function App() {
+  const esquema = LOCAL ? useEsquema() : null
+  const [ancora, setAncora] = useState(location.hash)
+  const noBanco = LOCAL && esquema !== null && ancora === '#estrutura'
   const [atual, setAtual] = useState(() => indiceDaAncora(location.hash))
   const exemplo = EXEMPLOS[atual]!
   const { dados, erro, repetir } = useMapeamento(exemplo.registro)
@@ -13,12 +23,15 @@ export function App() {
   const nav = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // no celular a lista rola de lado: traz o exemplo aberto para a vista, sem mexer na página
-    const [lista, item] = [nav.current, nav.current?.children[atual] as HTMLElement | undefined]
+    const [lista, item] = [nav.current, nav.current?.querySelector<HTMLElement>('[aria-current]')]
     if (lista && item) lista.scrollLeft = item.offsetLeft - lista.clientWidth / 2 + item.clientWidth / 2
-  }, [atual])
+  }, [atual, noBanco])
 
   useEffect(() => {
-    const ouvir = () => setAtual(indiceDaAncora(location.hash))
+    const ouvir = () => {
+      setAncora(location.hash)
+      setAtual(indiceDaAncora(location.hash))
+    }
     addEventListener('hashchange', ouvir)
     return () => removeEventListener('hashchange', ouvir)
   }, [])
@@ -26,25 +39,43 @@ export function App() {
   return (
     <>
       <header className="largura topo">
-        <div className="nome">fhir-bridge-br</div>
-        <h1>O mesmo paciente, em duas línguas</h1>
+        <div className="nome">
+          fhir-bridge-br
+          <BotaoTema />
+        </div>
+        <h1>{noBanco ? 'O banco por dentro' : 'O mesmo paciente, em duas línguas'}</h1>
         <p>
+          {noBanco ? (
+            'As tabelas de onde os dados saem e como uma aponta para a outra. Clique numa tabela para ver as colunas. Esta tela só existe no seu computador.'
+          ) : (
+            <>
           De um lado, como um sistema hospitalar guarda. Do outro, em FHIR, o padrão que outros hospitais conseguem ler.{' '}
           <span className="no-largo">Clique num campo para ver o que muda.</span> Os dados são todos fictícios.
+            </>
+          )}
         </p>
       </header>
 
       <nav aria-label="Exemplos">
         <div className="largura" ref={nav}>
           {EXEMPLOS.map((e, i) => (
-            <a key={e.ancora} href={`#${e.ancora}`} aria-current={i === atual ? 'true' : undefined}>
+            <a key={e.ancora} href={`#${e.ancora}`} aria-current={i === atual && !noBanco ? 'true' : undefined}>
               {e.nome}
             </a>
           ))}
+          {LOCAL && esquema && (
+            <a className="so-local" href="#estrutura" aria-current={noBanco ? 'true' : undefined}>
+              Estrutura do banco
+            </a>
+          )}
         </div>
       </nav>
 
-      {erro ? (
+      {noBanco && Tela && esquema ? (
+        <Suspense fallback={<div className="aviso" />}>
+          <Tela tabelas={esquema} />
+        </Suspense>
+      ) : erro ? (
         <div className="aviso largura" role="alert">
           <p>{erro}</p>
           <button type="button" onClick={repetir}>
