@@ -34,10 +34,22 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       FHIR_TZ_OFFSET: ${FHIR_TZ_OFFSET:--03:00}
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      MASK_DOCUMENTS: ${MASK_DOCUMENTS:-false}
+      CDN_CACHE_SECONDS: ${CDN_CACHE_SECONDS:-0}
     ports:
       - "${API_PORT:-8090}:8000"
     depends_on:
       db:
+        condition: service_healthy
+
+  # Explorador web: http://localhost:5173 (repassa /api e /fhir para a API)
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-5173}:8080"
+    depends_on:
+      api:
         condition: service_healthy
 
   # Uso: docker compose run --rm seed

@@ -406,7 +406,9 @@ class PostgresErpSource:
 
     @classmethod
     def from_url(cls, url: str, pool_size: int = 5) -> PostgresErpSource:
-        return cls(create_async_engine(url, pool_size=pool_size, pool_pre_ping=True))
+        # a API nunca grava: a sessão já nasce somente leitura
+        sessao = {"server_settings": {"default_transaction_read_only": "on"}}
+        return cls(create_async_engine(url, pool_size=pool_size, pool_pre_ping=True, connect_args=sessao))
 
     async def close(self) -> None:
         await self.engine.dispose()

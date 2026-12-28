@@ -20,6 +20,7 @@ from app.domain import (
 )
 from app.fhir.bundle import base_url, searchset
 from app.fhir.capability import capability_statement
+from app.fhir.masking import mask_resource
 from app.fhir.outcome import FhirError, FhirJSONResponse, InvalidParameter, NotFound
 from app.fhir.params import parse_dates, parse_paging, parse_reference, parse_tokens
 from app.mappers import (
@@ -79,6 +80,8 @@ def _bundle(
     request: Request, settings: Settings, resources: list[dict[str, Any]], total: int, paging: Paging | None
 ) -> FhirJSONResponse:
     base = base_url(request.url, settings.public_base_url)
+    if settings.mask_documents:
+        resources = [mask_resource(r) for r in resources]
     corpo = searchset(
         url=request.url,
         base=base,
@@ -381,7 +384,8 @@ async def read(
     objeto = await buscar(resource_id)
     if objeto is None:
         raise NotFound(resource_type, resource_id)
-    return FhirJSONResponse(mapear(objeto).resource)
+    recurso = mapear(objeto).resource
+    return FhirJSONResponse(mask_resource(recurso) if settings.mask_documents else recurso)
 
 
 @router.get("/{resource_type}", summary="Tipo de recurso não suportado", include_in_schema=False)

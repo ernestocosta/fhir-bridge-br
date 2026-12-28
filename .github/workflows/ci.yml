@@ -42,8 +42,22 @@ jobs:
         working-directory: api
         run: mypy --strict app/mappers
 
-      - name: Subir banco e API
-        run: docker compose up -d --build --wait db api
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Explorador web (tipos, testes e build)
+        working-directory: web
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm test
+          npm run build
+
+      - name: Subir banco, API e explorador
+        run: docker compose up -d --build --wait db api web
 
       - name: Seed
         run: docker compose run --rm seed
@@ -56,7 +70,10 @@ jobs:
                    && coverage report --include="app/mappers/*" --fail-under=80'
 
       - name: Smoke test
-        run: bash scripts/smoke.sh
+        run: |
+          bash scripts/smoke.sh
+          BASE_URL=http://localhost:5173 bash scripts/smoke.sh
+          curl -fsS http://localhost:5173/ | grep -q 'id="root"'
 
       - uses: actions/setup-java@v5
         with:
