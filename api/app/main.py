@@ -15,7 +15,7 @@ from starlette.responses import Response
 from app import __version__
 from app.config import Settings, get_settings
 from app.fhir.outcome import FhirError, outcome_response
-from app.observability import RequestMiddleware, configure_logging
+from app.observability import HeadAsGetMiddleware, RequestMiddleware, configure_logging
 from app.routers import fhir, health, mapping
 from app.sources import SourceRepository, build_source
 
@@ -58,6 +58,8 @@ def create_app(settings: Settings | None = None, source: SourceRepository | None
         allow_headers=["*"],
         expose_headers=["X-Request-ID"],
     )
+
+    app.add_middleware(HeadAsGetMiddleware)
 
     @app.exception_handler(FhirError)
     async def _fhir_error(_: Request, exc: FhirError) -> Response:

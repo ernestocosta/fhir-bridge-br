@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 # Usado no build da Vercel: aplica as migrations e carrega os dados sintéticos
 # só quando o banco ainda não tem pacientes. Publicações seguintes não mexem nos dados.
+#
+# Precisa de SEED_DATABASE_URL, com o usuário dono do banco. A API usa DATABASE_URL,
+# com um usuário que só lê. Remova SEED_DATABASE_URL da Vercel depois da carga.
 set -euo pipefail
 
-if [ "${VERCEL_ENV:-}" != "production" ] || [ -z "${DATABASE_URL:-}" ]; then
-  echo "[seed] fora da produção ou sem DATABASE_URL: nada a fazer"
+if [ "${VERCEL_ENV:-}" != "production" ] || [ -z "${SEED_DATABASE_URL:-}" ]; then
+  echo "[seed] fora da produção ou sem SEED_DATABASE_URL: nada a fazer"
   exit 0
 fi
 
+export DATABASE_URL="$SEED_DATABASE_URL"
 raiz="$(cd "$(dirname "$0")/.." && pwd)"
 uv venv --quiet --clear /tmp/seed-venv
 uv pip install --quiet --python /tmp/seed-venv/bin/python "$raiz/seed"

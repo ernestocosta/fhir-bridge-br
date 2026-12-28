@@ -98,7 +98,13 @@ def _id_numerico(valor: str, prefixo: str = "") -> int | None:
         if not valor.startswith(prefixo):
             return None
         valor = valor[len(prefixo) :]
-    return int(valor) if valor.isdigit() and len(valor) < 10 else None
+    # isascii: "²" passa no isdigit, mas não no int
+    return int(valor) if valor.isascii() and valor.isdigit() and len(valor) < 10 else None
+
+
+def _literal_like(valor: str) -> str:
+    """Curingas do LIKE digitados na busca valem como texto comum."""
+    return valor.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
 
 def _s(valor: Any) -> str | None:
@@ -406,7 +412,7 @@ class PostgresErpSource:
 
     @classmethod
     def from_url(cls, url: str, pool_size: int = 5) -> PostgresErpSource:
-        # a API nunca grava: a sessão já nasce somente leitura
+        # a API nunca grava: a sessão nasce somente leitura, além da permissão do usuário (ver docs/publicacao.md)
         sessao = {"server_settings": {"default_transaction_read_only": "on"}}
         return cls(create_async_engine(url, pool_size=pool_size, pool_pre_ping=True, connect_args=sessao))
 
@@ -473,7 +479,7 @@ class PostgresErpSource:
                 opcoes.append(f"p.cd_paciente = {w.p(_id_numerico(valor))}")
             w.add(f"({' OR '.join(opcoes)})" if opcoes else "FALSE")
         if criteria.name:
-            termo = w.p(f"%{criteria.name.strip()}%")
+            termo = w.p(f"%{_literal_like(criteria.name.strip())}%")
             de, para = w.p(_ACENTOS_DE), w.p(_ACENTOS_PARA)
             normal = f"translate(upper({{}}), {de}, {para})"
             w.add(

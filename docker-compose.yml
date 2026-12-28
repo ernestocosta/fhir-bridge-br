@@ -36,8 +36,9 @@ services:
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
       MASK_DOCUMENTS: ${MASK_DOCUMENTS:-false}
       CDN_CACHE_SECONDS: ${CDN_CACHE_SECONDS:-0}
+    # Só na interface local: de fora, o caminho é pelo nginx do explorador
     ports:
-      - "${API_PORT:-8090}:8000"
+      - "127.0.0.1:${API_PORT:-8090}:8000"
     depends_on:
       db:
         condition: service_healthy
