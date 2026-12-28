@@ -14,7 +14,7 @@ from typing import Any
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
-from starlette.types import ASGIApp
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.fhir.outcome import outcome_response
 
@@ -49,10 +49,36 @@ def configure_logging(level: str) -> None:
 
 
 def _cliente(request: Request) -> str:
+    # o último endereço é o que o proxy mais próximo escreveu; os anteriores vêm do
+    # cliente e podem ser inventados para escapar do limite
     encaminhado = request.headers.get("x-forwarded-for")
     if encaminhado:
-        return encaminhado.split(",")[0].strip()
+        return encaminhado.rsplit(",", 1)[-1].strip()
     return request.client.host if request.client else "desconhecido"
+
+
+class HeadAsGetMiddleware:
+    """Atende HEAD em toda rota GET: mesmos cabeçalhos, sem corpo."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["method"] != "HEAD":
+            await self.app(scope, receive, send)
+            return
+
+        async def sem_corpo(mensagem: Message) -> None:
+            if mensagem["type"] == "http.response.body":
+                mensagem = {**mensagem, "body": b""}
+            await send(mensagem)
+
+        await self.app({**scope, "method": "GET"}, receive, sem_corpo)
+
+
+def _tem_byte_nulo(request: Request) -> bool:
+    """O Postgres não aceita \\x00 em texto, e nenhum parâmetro válido tem."""
+    return "\x00" in request.url.path or "%00" in request.url.query or "\x00" in request.url.query
 
 
 class RequestMiddleware(BaseHTTPMiddleware):
@@ -82,13 +108,15 @@ class RequestMiddleware(BaseHTTPMiddleware):
         cliente = _cliente(request)
         inicio = time.perf_counter()
 
-        if request.url.path != "/health" and self._excedeu(cliente):
+        if self._excedeu(cliente):
             resposta: Response = outcome_response(
                 429,
                 "throttled",
                 f"limite de {self.limite} requisições por minuto excedido",
                 headers={"Retry-After": "60"},
             )
+        elif _tem_byte_nulo(request):
+            resposta = outcome_response(400, "invalid", "a requisição contém um byte nulo")
         else:
             resposta = await call_next(request)
 

@@ -13,6 +13,7 @@ from app.fhir.outcome import InvalidParameter
 
 DEFAULT_COUNT = 20
 MAX_COUNT = 100
+MAX_OFFSET = 1_000_000
 
 _RE_DATA = re.compile(
     r"^(?P<prefixo>eq|ne|gt|lt|ge|le|sa|eb)?"
@@ -101,4 +102,6 @@ def parse_paging(count: str | None, offset: str | None) -> Paging:
         raise InvalidParameter("_count", "não pode ser negativo")
     if inicio < 0:
         raise InvalidParameter("_offset", "não pode ser negativo")
+    if inicio > MAX_OFFSET:
+        raise InvalidParameter("_offset", f"o máximo é {MAX_OFFSET}")
     return Paging(count=min(n, MAX_COUNT), offset=inicio)

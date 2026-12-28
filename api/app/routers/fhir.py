@@ -134,7 +134,7 @@ def _selectors_por_codigo(tokens: list[tuple[str | None, str]]) -> Selectors:
             selecionados += local_codes_for_loinc(codigo)
         if sistema in (None, LOCAL_TIPO_SINAL) and codigo.upper() in VITAL_CODES:
             selecionados.append(("vital", (codigo.upper(),)))
-        if sistema in (None, LOCAL_EXAME) and codigo.isdigit():
+        if sistema in (None, LOCAL_EXAME) and codigo.isascii() and codigo.isdigit():
             selecionados.append(("lab", (codigo,)))
     return selecionados
 

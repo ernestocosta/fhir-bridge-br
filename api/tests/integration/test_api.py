@@ -263,7 +263,7 @@ async def test_rate_limit(banco) -> None:
     ):
         status = [(await c.get("/fhir/metadata")).status_code for _ in range(4)]
         assert status == [200, 200, 200, 429]
-        assert (await c.get("/health")).status_code == 200  # health fica fora do limite
+        assert (await c.get("/health")).status_code == 429  # health também conta no limite
 
 
 def test_data_de_referencia_do_seed() -> None:
