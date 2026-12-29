@@ -415,7 +415,10 @@ class PostgresErpSource:
     def from_url(cls, url: str, pool_size: int = 5) -> PostgresErpSource:
         # a API nunca grava: a sessão nasce somente leitura, além da permissão do usuário (ver docs/publicacao.md)
         sessao = {"server_settings": {"default_transaction_read_only": "on"}}
-        return cls(create_async_engine(url, pool_size=pool_size, pool_pre_ping=True, connect_args=sessao))
+        return cls(
+            # hide_parameters: um erro do banco não leva os valores da busca para o log
+            create_async_engine(url, pool_size=pool_size, pool_pre_ping=True, connect_args=sessao, hide_parameters=True)
+        )
 
     async def close(self) -> None:
         await self.engine.dispose()

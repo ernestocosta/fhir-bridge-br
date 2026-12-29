@@ -131,7 +131,7 @@ class RequestMiddleware(BaseHTTPMiddleware):
                     "request_id": request_id,
                     "method": request.method,
                     "path": request.url.path,
-                    "query": str(request.url.query) or None,
+                    # a busca fica de fora: nela vêm nome, CPF e data de nascimento
                     "status": resposta.status_code,
                     "duration_ms": round((time.perf_counter() - inicio) * 1000, 1),
                     "client": cliente,

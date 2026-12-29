@@ -107,6 +107,14 @@ def produtos() -> tuple[Produto, ...]:
     )
 
 
+# Observações que fazem sentido para cada produto. Fora destas listas, a prescrição sai sem observação.
+OBS_DILUIR = "DILUIR EM 100ML SF 0,9%"
+OBS_REFEICAO = "APOS AS REFEICOES"
+OBSERVACOES_POR_PRODUTO: dict[int, str] = {
+    **dict.fromkeys((5002, 5004, 5005, 5011, 5017, 5018), OBS_DILUIR),  # endovenosos, menos o próprio soro
+    **dict.fromkeys((5008, 5020, 5021), OBS_REFEICAO),  # metformina, prednisona e AAS
+}
+
 # Tipos de sinal vital: código interno -> (descrição, unidade "de legado").
 # As unidades estão como o ERP grava (MMHG, BPM...). A conversão para UCUM
 # acontece no mapper FHIR, não aqui.

@@ -1,37 +1,43 @@
-/* Azul de caneta para o banco, papel para o FHIR, marca-texto para o que está ligado. */
+/* Grafite para o banco, papel para o FHIR, âmbar para o que está ligado. */
 :root {
   color-scheme: light;
-  --azul: #1d3aa9;
-  --azul-claro: #2c4bc0;
-  --tinta: #111c4a;
-  --marca: #ffdf3d;
+  --origem: #2b2f36;
+  --origem-claro: #3f4650;
+  --origem-hover: #505965;
+  --tinta: #1f2328;
+  --marca: #ffdf94;
   --papel: #fff;
-  --vao: #e6ebfb;
-  --sobre-azul: #cfd9ff;
-  --secundario: #4a5687;
-  --erro: #b3122a;
-  --sobre-marca: #111c4a;
-  --erro-na-marca: #b3122a;
-  --elo: #1d3aa9;
-  --fio: #8fa2e6;
-  --rodape: #111c4a;
+  --vao: #f2f3f5;
+  --sobre-origem: #ced3da;
+  --secundario: #5a626d;
+  --erro: #a8202f;
+  --sobre-marca: #1f2328;
+  --erro-na-marca: #96182a;
+  --elo: #855000;
+  --fio: #b3b9c2;
+  --rodape: #1f2328;
   --mono: 'IBM Plex Mono', monospace;
   --borda: max(clamp(16px, 3vw, 40px), calc((100vw - 1360px) / 2 + 40px));
 }
 
-/* noite: o azul do banco continua, o papel apaga e o marca-texto segue aceso */
+/* noite: o papel escurece até perto do grafite e o âmbar baixa um tom */
 :root[data-tema='escuro'] {
   color-scheme: dark;
-  --azul: #1b3390;
-  --azul-claro: #2a46ab;
-  --tinta: #e8ecff;
-  --papel: #0d1228;
-  --vao: #1a2145;
-  --secundario: #a7b2de;
-  --erro: #ff8e9a;
-  --elo: #a3b6ff;
-  --fio: #56689f;
-  --rodape: #080b1a;
+  --origem: #262b32;
+  --origem-claro: #3a424c;
+  --origem-hover: #4a5461;
+  --tinta: #eceef1;
+  --marca: #f5d58e;
+  --papel: #14171b;
+  --vao: #1b1f24;
+  --sobre-origem: #ced3da;
+  --secundario: #a9b0ba;
+  --erro: #ff9a9a;
+  --sobre-marca: #1f2328;
+  --erro-na-marca: #96182a;
+  --elo: #f2c46d;
+  --fio: #4f5862;
+  --rodape: #0c0e10;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -120,7 +126,7 @@ nav a[aria-current] { color: var(--tinta); border-color: var(--elo); }
   grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
 }
 .banco, .fhir { padding-block: 28px 40px; }
-.banco { background: var(--azul); color: #fff; padding-left: var(--borda); }
+.banco { background: var(--origem); color: #fff; padding-left: var(--borda); }
 .vao { background: var(--vao); }
 .fhir { padding-right: var(--borda); }
 .banco :focus-visible { outline-color: #fff; }
@@ -138,7 +144,7 @@ h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 
 .tabela { font-family: var(--mono); font-size: 14px; }
 .rotulo { padding: 14px 14px 6px; color: var(--secundario); }
-.banco .rotulo { color: var(--sobre-azul); }
+.banco .rotulo { color: var(--sobre-origem); }
 
 .linha {
   display: grid;
@@ -158,13 +164,13 @@ h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 .linha.recusado { color: inherit; }
 .linha.recusado span:last-child { color: var(--erro); }
 .linha:hover { background: var(--vao); }
-.banco .linha:hover { background: var(--azul-claro); }
-.banco .linha span:first-child { color: var(--sobre-azul); }
+.banco .linha:hover { background: var(--origem-claro); }
+.banco .linha span:first-child { color: var(--sobre-origem); }
 .duo .linha[aria-pressed='true'] { background: var(--marca); color: var(--sobre-marca); }
 .duo .linha[aria-pressed='true'] span:first-child { color: var(--sobre-marca); }
 .duo .linha.recusado[aria-pressed='true'] span:last-child { color: var(--erro-na-marca); }
 
-.resto { margin: 0; padding: 16px 14px 0; font-size: 14px; color: var(--sobre-azul); }
+.resto { margin: 0; padding: 16px 14px 0; font-size: 14px; color: var(--sobre-origem); }
 
 .fios { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .fios path { fill: none; stroke: var(--fio); stroke-width: 1.25; }
@@ -200,7 +206,7 @@ h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
 
 footer { background: var(--rodape); }
 footer .largura { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 48px; padding-block: 28px; }
-footer p { margin: 0; color: var(--sobre-azul); font-size: 15px; }
+footer p { margin: 0; color: var(--sobre-origem); font-size: 15px; }
 footer strong { color: #fff; }
 
 /* celular: cada campo vira um par, banco em cima e FHIR embaixo */
@@ -222,11 +228,11 @@ footer strong { color: #fff; }
 }
 
 .pares { gap: 14px; margin: 0; padding: 0; list-style: none; }
-.pares li { border: 1.5px solid var(--azul); border-radius: 6px; overflow: hidden; }
+.pares li { border: 1.5px solid var(--origem); border-radius: 6px; overflow: hidden; }
 .pares div { padding: 10px 14px; }
-.pares .origem { background: var(--azul); color: #fff; }
+.pares .origem { background: var(--origem); color: #fff; }
 .pares small { display: block; font: 13px/1.4 var(--mono); color: var(--secundario); overflow-wrap: anywhere; }
-.pares .origem small { color: var(--sobre-azul); }
+.pares .origem small { color: var(--sobre-origem); }
 .pares b { display: block; font: 600 16px/1.4 var(--mono); overflow-wrap: anywhere; }
 .pares p { margin: 0; padding: 10px 14px 12px; background: var(--marca); color: var(--sobre-marca); font-size: 15px; line-height: 1.4; }
 

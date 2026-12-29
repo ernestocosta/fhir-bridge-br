@@ -52,8 +52,9 @@ services:
       args:
         ESTRUTURA: "1"
     restart: unless-stopped
+    # Só na interface local: não há login, então a tela não pode abrir para a rede
     ports:
-      - "${WEB_PORT:-5173}:8080"
+      - "127.0.0.1:${WEB_PORT:-5173}:8080"
     depends_on:
       api:
         condition: service_healthy
