@@ -103,6 +103,14 @@ export function App() {
           <p>
             <strong>Projeto educacional.</strong> Dados sintéticos, sem vínculo com o Ministério da Saúde.
           </p>
+          <div className="autoria">
+            <span>Feito por Ernesto Costa</span>
+            <a href="https://linkedin.com/in/ernestobritocosta" rel="me">
+              LinkedIn
+            </a>
+            <a href="https://github.com/ernestocosta/fhir-bridge-br">Código no GitHub</a>
+            <a href="/docs">Documentação da API</a>
+          </div>
         </div>
       </footer>
     </>

@@ -38,3 +38,15 @@ test('começa no campo do exemplo, troca ao clicar e mostra o JSON marcado', asy
   fireEvent.click(screen.getByRole('button', { name: 'JSON' }))
   expect(container.querySelectorAll('.json .marcada').length).toBeGreaterThan(0)
 })
+
+test('rodapé leva ao autor, ao código e à documentação', () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(responder(200, paciente)))
+  render(<App />)
+  const rodape = within(screen.getByRole('contentinfo'))
+  expect(rodape.getByText('Feito por Ernesto Costa')).toBeTruthy()
+  expect(rodape.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+    'https://linkedin.com/in/ernestobritocosta',
+    'https://github.com/ernestocosta/fhir-bridge-br',
+    '/docs',
+  ])
+})
