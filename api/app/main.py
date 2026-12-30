@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -81,8 +80,8 @@ def create_app(settings: Settings | None = None, source: SourceRepository | None
 
     app.include_router(health.router)
     app.include_router(mapping.router)
-    # fora do computador de quem desenvolve a rota nem é criada; VERCEL é definida pela própria plataforma
-    if settings.schema_view and not os.environ.get("VERCEL"):
+    # só a fonte sintética mostra a própria estrutura (ADR 0016)
+    if settings.schema_view and settings.source_kind == "postgres_erp":
         app.include_router(schema.router)
     app.include_router(fhir.router)
     return app

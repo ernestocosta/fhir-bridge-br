@@ -36,7 +36,7 @@ services:
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
       MASK_DOCUMENTS: ${MASK_DOCUMENTS:-false}
       CDN_CACHE_SECONDS: ${CDN_CACHE_SECONDS:-0}
-      # estrutura do banco na tela: só responde em localhost
+      # estrutura do banco na tela (ADR 0016)
       SCHEMA_VIEW: ${SCHEMA_VIEW:-true}
     # Só na interface local: de fora, o caminho é pelo nginx do explorador
     ports:
@@ -47,10 +47,7 @@ services:
 
   # Explorador web: http://localhost:5173 (repassa /api e /fhir para a API)
   web:
-    build:
-      context: ./web
-      args:
-        ESTRUTURA: "1"
+    build: ./web
     restart: unless-stopped
     # Só na interface local: não há login, então a tela não pode abrir para a rede
     ports:

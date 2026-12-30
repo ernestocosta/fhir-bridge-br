@@ -50,3 +50,24 @@ test('rodapé leva ao autor, ao código e à documentação', () => {
     '/docs',
   ])
 })
+
+test('a estrutura do banco só é buscada ao abrir a tela, e a falha tem nova tentativa', async () => {
+  const tabelas = [{ name: 'paciente', description: 'Cadastro.', rows: 500, columns: [] }]
+  let falhar = true
+  const busca = vi.fn(async (url: string) => {
+    if (url !== '/api/schema') return responder(200, paciente)
+    return falhar ? responder(500) : responder(200, { tables: tabelas })
+  })
+  vi.stubGlobal('fetch', busca)
+  location.hash = '#erro'
+  render(<App />)
+  await screen.findByRole('heading', { name: 'No banco do hospital' })
+  expect(busca).not.toHaveBeenCalledWith('/api/schema', expect.anything())
+
+  location.hash = '#estrutura'
+  expect((await screen.findByRole('alert')).textContent).toContain('Não deu para ler a estrutura')
+  falhar = false
+  fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+  await screen.findByRole('heading', { name: 'paciente' })
+  expect(screen.getByRole('link', { name: 'Estrutura do banco' }).getAttribute('aria-current')).toBe('true')
+})
