@@ -1,4 +1,4 @@
-"""Estrutura do banco: conteúdo certo no computador local, inexistente em qualquer outro lugar."""
+"""Estrutura do banco: conteúdo certo, aberta na demonstração e com opção de desligar."""
 
 from __future__ import annotations
 
@@ -40,37 +40,19 @@ async def test_mostra_tabelas_chaves_e_destino_fhir(banco) -> None:
     assert not [f for f in todos if "[" in f or "=" in f]
 
 
-@pytest.mark.parametrize("base", ["http://localhost:5173", "http://127.0.0.1", "http://[::1]:8090", "http://LOCALHOST"])
-async def test_responde_nos_enderecos_locais(banco, base) -> None:
-    async with _cliente(banco, base, schema_view=True) as c:
-        assert (await c.get("/api/schema")).status_code == 200
-
-
-@pytest.mark.parametrize(
-    "base",
-    [
-        "https://fhir-bridge-br.vercel.app",
-        "http://192.168.0.10:5173",
-        "http://localhost.exemplo.com",
-        "http://x.ngrok.app",
-    ],
-)
-async def test_some_fora_do_computador_mesmo_ligada(banco, base) -> None:
-    async with _cliente(banco, base, schema_view=True) as c:
-        r = await c.get("/api/schema")
-        assert r.status_code == 404 and "paciente" not in r.text
-
-
-async def test_proxy_publico_apontando_para_localhost_tambem_e_barrado(banco) -> None:
-    async with _cliente(banco, schema_view=True) as c:
-        r = await c.get("/api/schema", headers={"X-Forwarded-Host": "exemplo.com"})
-    assert r.status_code == 404
-
-
-async def test_vem_desligada_e_nao_existe_na_vercel(banco, monkeypatch) -> None:
-    async with _cliente(banco) as c:
-        assert (await c.get("/api/schema")).status_code == 404
+async def test_abre_no_endereco_publico_sem_linhas_do_banco(banco, monkeypatch) -> None:
     monkeypatch.setenv("VERCEL", "1")
-    async with _cliente(banco, schema_view=True) as c:
+    async with _cliente(banco, "https://fhir-bridge-br.vercel.app") as c:
+        r = await c.get("/api/schema")
+        assert "/api/schema" in (await c.get("/openapi.json")).json()["paths"]
+    assert r.status_code == 200
+    for t in r.json()["tables"]:
+        assert set(t) == {"name", "description", "rows", "columns"} and isinstance(t["rows"], int)
+        for c in t["columns"]:
+            assert set(c) == {"name", "type", "required", "primary_key", "references", "fhir"}
+
+
+async def test_desligada_a_rota_nao_existe(banco) -> None:
+    async with _cliente(banco, schema_view=False) as c:
         assert (await c.get("/api/schema")).status_code == 404
         assert "/api/schema" not in (await c.get("/openapi.json")).json()["paths"]

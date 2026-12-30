@@ -18,12 +18,11 @@ mesma região. O `vercel.json` na raiz define dois serviços no mesmo endereço:
 | `RATE_LIMIT_PER_MINUTE` | `120` | por IP e por instância |
 | `PUBLIC_BASE_URL` | endereço público | links dos Bundles |
 
-## O que fica só no local
+## Estrutura do banco
 
-A tela "Estrutura do banco" não vai para a internet. Não defina `SCHEMA_VIEW`
-nem `VITE_ESTRUTURA` na Vercel. Os motivos e as travas estão na
-[ADR 0015](adr/0015-estrutura-do-banco-so-local.md). Para conferir, `/api/schema`
-no endereço público precisa devolver 404.
+A tela "Estrutura do banco" e a rota `/api/schema` são públicas, porque o banco é
+sintético. Se a fonte passar a ter dados reais, defina `SCHEMA_VIEW=false`: a rota
+deixa de existir. Os motivos estão na [ADR 0016](adr/0016-estrutura-do-banco-publica.md).
 
 ## Dados
 

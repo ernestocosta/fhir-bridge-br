@@ -5,18 +5,17 @@ import { EXEMPLOS, indiceDaAncora } from './exemplos'
 import { Explorador } from './Explorador'
 import { BotaoTema } from './Tema'
 
-// Fora do computador local esta condição é falsa já na montagem do pacote, e a tela
-// da estrutura do banco nem entra nele (docs/adr/0015-estrutura-do-banco-so-local.md)
-const LOCAL = import.meta.env.VITE_ESTRUTURA === '1'
-const Tela = LOCAL ? lazy(() => import('./Estrutura')) : null
+const Estrutura = lazy(() => import('./Estrutura'))
 
 export function App() {
-  const esquema = LOCAL ? useEsquema() : null
   const [ancora, setAncora] = useState(location.hash)
-  const noBanco = LOCAL && esquema !== null && ancora === '#estrutura'
+  const noBanco = ancora === '#estrutura'
+  const banco = useEsquema(noBanco)
   const [atual, setAtual] = useState(() => indiceDaAncora(location.hash))
   const exemplo = EXEMPLOS[atual]!
-  const { dados, erro, repetir } = useMapeamento(exemplo.registro)
+  const registro = useMapeamento(exemplo.registro)
+  const { dados } = registro
+  const { erro, repetir } = noBanco ? banco : registro
   // o registro anterior fica na tela até o novo chegar; o foco acompanha o que está à mostra
   const visivel = EXEMPLOS.find((e) => dados && e.registro === `${dados.resourceType}/${dados.id}`)
 
@@ -46,7 +45,7 @@ export function App() {
         <h1>{noBanco ? 'O banco por dentro' : 'O mesmo paciente, em duas línguas'}</h1>
         <p>
           {noBanco ? (
-            'As tabelas de onde os dados saem e como uma aponta para a outra. Clique numa tabela para ver as colunas. Esta tela só existe no seu computador.'
+            'As tabelas de onde os dados saem e como uma aponta para a outra. Clique numa tabela para ver as colunas. Os dados são todos fictícios.'
           ) : (
             <>
           De um lado, como um sistema hospitalar guarda. Do outro, em FHIR, o padrão que outros hospitais conseguem ler.{' '}
@@ -63,30 +62,28 @@ export function App() {
               {e.nome}
             </a>
           ))}
-          {LOCAL && esquema && (
-            <a className="so-local" href="#estrutura" aria-current={noBanco ? 'true' : undefined}>
-              Estrutura do banco
-            </a>
-          )}
+          <a className="a-parte" href="#estrutura" aria-current={noBanco ? 'true' : undefined}>
+            Estrutura do banco
+          </a>
         </div>
       </nav>
 
-      {noBanco && Tela && esquema ? (
-        <Suspense fallback={<div className="aviso" />}>
-          <Tela tabelas={esquema} />
-        </Suspense>
-      ) : erro ? (
+      {erro ? (
         <div className="aviso largura" role="alert">
           <p>{erro}</p>
           <button type="button" onClick={repetir}>
             Tentar de novo
           </button>
         </div>
-      ) : dados && visivel ? (
+      ) : noBanco && banco.tabelas ? (
+        <Suspense fallback={<div className="aviso" />}>
+          <Estrutura tabelas={banco.tabelas} />
+        </Suspense>
+      ) : !noBanco && dados && visivel ? (
         <Explorador key={visivel.registro} dados={dados} foco={visivel.foco} />
       ) : (
         <div className="aviso largura" role="status">
-          <p>Lendo o registro…</p>
+          <p>{noBanco ? 'Lendo as tabelas…' : 'Lendo o registro…'}</p>
         </div>
       )}
 

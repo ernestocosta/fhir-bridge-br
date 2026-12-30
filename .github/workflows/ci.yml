@@ -56,13 +56,6 @@ jobs:
           npm test
           npm run build
 
-      - name: O pacote público não leva a tela da estrutura do banco
-        run: |
-          test -f web/dist/index.html
-          if grep -rlE 'api/schema|O banco por dentro|mapa-coluna' web/dist; then
-            echo "a tela local entrou no pacote público"; exit 1
-          fi
-
       - name: Subir banco, API e explorador
         run: docker compose up -d --build --wait db api web
 
@@ -82,11 +75,10 @@ jobs:
           BASE_URL=http://localhost:5173 bash scripts/smoke.sh
           curl -fsS http://localhost:5173/ | grep -q 'id="root"'
 
-      - name: Estrutura do banco responde só em localhost
+      - name: Estrutura do banco responde pela API e pelo explorador
         run: |
           for porta in 8090 5173; do
-            test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:$porta/api/schema)" = 200
-            test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: exemplo.com' http://localhost:$porta/api/schema)" = 404
+            curl -fsS http://localhost:$porta/api/schema | grep -q '"name":"paciente"'
           done
 
       - name: Porta só local e log sem a busca

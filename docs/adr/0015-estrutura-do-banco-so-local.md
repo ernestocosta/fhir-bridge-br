@@ -1,6 +1,6 @@
 # ADR 0015: Estrutura do banco só no ambiente local
 
-- Status: aceito
+- Status: substituído pela [ADR 0016](0016-estrutura-do-banco-publica.md)
 - Data: 2026-12-28
 
 ## Contexto

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export interface Coluna {
   name: string
@@ -16,18 +16,33 @@ export interface Tabela {
   columns: Coluna[]
 }
 
-/** null enquanto não chega, e também quando a API não oferece a estrutura (fora do computador local). */
-export function useEsquema(): Tabela[] | null {
+/** Só busca quando a tela abre: quem não entra nela não gera consulta ao banco. */
+export function useEsquema(aberta: boolean) {
   const [tabelas, setTabelas] = useState<Tabela[] | null>(null)
+  const [erro, setErro] = useState<string | null>(null)
+  const [tentativa, setTentativa] = useState(0)
+
   useEffect(() => {
+    if (!aberta || tabelas) return
     const controle = new AbortController()
+    setErro(null)
     fetch('/api/schema', { signal: controle.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<{ tables: Tabela[] }>) : null))
-      .then((corpo) => corpo && setTabelas(corpo.tables))
-      .catch(() => {})
+      .then(async (r) => {
+        if (!r.ok) throw new Error(r.status === 404 ? 'desligada' : 'falha')
+        setTabelas(((await r.json()) as { tables: Tabela[] }).tables)
+      })
+      .catch((e: unknown) => {
+        if (controle.signal.aborted) return
+        setErro(
+          e instanceof Error && e.message === 'desligada'
+            ? 'A estrutura do banco está desligada nesta instalação.'
+            : 'Não deu para ler a estrutura do banco. Espere um pouco e tente de novo.',
+        )
+      })
     return () => controle.abort()
-  }, [])
-  return tabelas
+  }, [aberta, tabelas, tentativa])
+
+  return { tabelas, erro, repetir: useCallback(() => setTentativa((n) => n + 1), []) }
 }
 
 export const apontaPara = (t: Tabela) => [...new Set(t.columns.flatMap((c) => (c.references ? [c.references.table] : [])))]

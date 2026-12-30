@@ -1,4 +1,4 @@
-/* tela local: o banco inteiro no grafite, a tabela escolhida no âmbar */
+/* o banco inteiro no grafite, a tabela escolhida no âmbar */
 .faixa-tabela { background: var(--marca); color: var(--sobre-marca); }
 .faixa-tabela .largura {
   display: grid;
